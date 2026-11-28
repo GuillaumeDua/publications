@@ -5221,23 +5221,315 @@ Followed by a Stroustrup quote on natural language as a programming language, fr
 
 <!-- TODO: state of the conference, economics, attendance -->
 
-#### What's next?
+all the team/crew on stage, thank you all for making everything possible. Jens is the captain, but nothing is possible without a crew
 
-<!-- TODO -->
+a bit of issues, but everything went great otherwise
 
-#### 2027 conference
+- badges
+- audio issues on the 2nd days because of interefenrce coming from the outside
+
+#### What's next? updates
+
+- interested vs. attending vs. onsite ratios
+- last year was a bit different -> kind of bad year
+- this year : fantastic sponsors, such a good run. but had a plan B if plan A failed with the hotel
+
+Hybrid ? was an open question last year
+
+- a bit more expensive now
+- will keep doing hybrid -> help many people attend
+
+It is 14 years now the conference exists !
+
+- it's kinda awesome
+- we grew
+- mneeting C++ follows a long time strategy
+- but accept changes and evolutions
+
+Histoing a C++ conference in a 4 star hotel is challenging
+
+- compete on quality compared to some other conferences
+
+gold age vs. pandemic, AI, all that stuffs
+
+neeed to have more peoples on site
+This is the room that pays me -> moroe financial security
+
+Meeting C++ is changing
+
+- nice tshirt this year again
+
+Jens wants to create more if his own version -> book coming next year in a printed version
+
+Fred Tingaud stopped quick-bench since he does not want to host it anymore
+
+- history of AI-driven hacking and stuffs -> impediment for the book
+
+#### Trends in C++
+
+TODO: detail trends
+
+with/using meeting C++ surveys
+
+- C++ standards peoples are using -> C++20
+- which C++ standard (only one) people use
+
+Plan or actually upgrading to a new standard ?
+
+- 7-8% of the community upgraded to C++11/14 ... in 2026 !
+
+More peoples using sanitizers !
+
+- positive trends, increasing over time
+
+have a similar question for standard C++ attributes
+
+Package managers usage -> it's increasing
+
+#### job fairs
+
+- easier to find candidates
+- not occurence this year, but next year yes
+- looking for employers
+
+#### Current candidates
+
+- What are the most choosen skill ?
+- what are the skills the market look for right now ?
+- which industries ?
+
+#### 2 schedule
+
+- static vs. live version
+
+#### next year: 2027 conference
 
 <!-- TODO: dates and venue announced on stage -->
+
+- call for papers in march/april
+
+main reason: climate change
+cannot work on the program with it's 40 degres outside, living under a roof. summer is a pain to work
+
+=> this year's is technically the 15th conference
+
+#### user groups
+
+- how meeting C++ was able to start
+- really important
+- Jens gave a talk at cppcon years ago about that
+
+About founding C++ user groups
+
+browsing all different topics that user-group can do and offer
+
+#### thanks to sponsors
+
+which sponsor for what (tshirt ,video, etc.)
+
+- thinkcell
+- hrt
+- bloomberg
+- kdab
+- andreas fertig
+- jfrog / conan
+
+Thanks for supporting meeting c++
+
+Thnaks you all for comiung, attending, speaking, sponsoring, making the community alove !
 
 ### ⚡ Lightning talks
 
 <!-- Not on the published schedule this year. Keep this section only if lightning talks are held. -->
 
-#### ⚡ **TODO**: TODO
+#### ⚡ **Kate Gregory**: How to apologize
 
 [🎥 Video](), [📄 slidedeck]()
 
-<!-- TODO -->
+we all receive and give our share of apologize
+maybe some peoples do not know how it's done
+genuine apologize -> not something cultural
+
+- not "sorry im late"
+- "pardon me", "excuse me", "sorry"
+
+No, it's all about you did something wrong, and you will apologize
+
+- offer apologize, and regain the friendship
+
+##### 5 parts
+
+- I apologize
+- for some spe
+
+##### I
+
+do not ask, you just give apologies
+
+##### for
+
+you may not know why some people is angry -> you need to find out
+
+be specific
+
+##### statement of wrongness
+
+You may thing it was the rtight thing to do -> do not explain
+
+if you think you did nothing wrong, then dont apologize
+
+##### acknowledgement of damage
+
+You action have consequences
+
+avoid creating tensions and dramas in our communities
+
+##### intent of doing better
+
+##### There is no part 6
+
+you just stand there
+
+##### they might do anything
+
+silence ? you need some escape sentence
+
+"i forgive, but won't forget"
+
+##### conclusion
+
+you dont apologize to get a response !
+
+#### ⚡ **Jan Wilczek** SFINAEP - stop freaking do this in all  emerging presentations
+
+[🎥 Video](), [📄 slidedeck]()
+
+top N mistake to avoidin technical presentations
+attended a lot of C++ conferences and talks -> want to share about recurring mistakes
+
+CppCon has a dedicated workshop to learn how to talk about tech -> it's 420$ this years !
+
+- practice tons of time alone, reheas like 5 times at least 
+- dont apologize ufront
+- dont look at the screen, look at the audience, dont look at the slide
+- dont have too much text/code on the slide
+- Dont use acronymes -> most peoples dont know what it means
+- dont write down you whole talk on slides
+- modulate your voice -> raise your pitch, lower it, etc.
+- never say filler words
+- make breaks
+- practices!
+- make sure all your slide fit in the timebox
+- talk slowly
+- fit into the given time !
+
+#### ⚡ **TODO**: C++ - the expert system language
+
+[🎥 Video](), [📄 slidedeck]()
+
+About the game of life
+
+rules as template function  specialisation
+
+runtime -> dispatch -> compile-time
+
+#### ⚡ **Mathieu Ropert**: Esoteric programming
+
+[🎥 Video](), [📄 slidedeck]()
+
+stuffs we have to do on full moon, maybe sacrifice a goat, etc.
+
+original one: Intercal
+
+- please balance as a hidden feature
+
+brainfuck
+
+- alternative: fuckfuck -> all curse/swear words
+- great way to decompress when you're mad
+
+whitespace -> all tab and space
+
+Piet -> like paints from the piet painter -> like a map
+
+`mov` -> turing complete now
+
+- obfuscate your all C++ code using only mov instructions
+
+The pinacle of all: HQ9+
+
+- basically hack the way  back in the days peoples had to validate a new language
+
+LLMs nowadays are kinda like esoteric programming: you have to incant and hope/pray to get the right result next time
+trying to light some incense etc.
+
+- even when trying to really use AI for programming, it's  still frustrating experience -> see the talk I delivered at code::dive last week
+
+#### ⚡ **Mateus pusz** completing the math model - mp units in 10 minutes
+
+[🎥 Video](), [📄 slidedeck]()
+
+
+basic rules of affine space
+
+TODO: fill with
+
+3 options -> asking the audience live with a poll/survey using qr code -> that kind of interaction is cool 
+
+#### ⚡ **Matt Godbolt** PALindrome - how I wrote a 1980s TV simulator
+
+[🎥 Video](), [📄 slidedeck]()
+
+TODO: add slide as-is with pictures etc.
+
+photon canon in the back of a tube
+not even talking about DSP (digital signal processor)
+super simple black and white
+
+- sweep the beam -> to be how bright at any point in time
+
+some bizare patterns for specific patterns: go back to line, go back to the top of the screen
+
+worked for years, until someone wanted to add some colours
+
+- needed a hack -> the phase of the wiggle tell what color is use: brightness, size = saturation, phase = hue
+
+hue is an angle
+
+NTSC
+
+- germans invented PAL: phase lanternating line
+
+Why do I care ? emulations are too nice, it does not reflect what we remember, it's not legit, not the same
+
+- we want something that is authentically aweful !
+
+#### ⚡ **Jens Weller** - Trees in C++ (joke) -> about his book in fact
+
+[🎥 Video](), [📄 slidedeck]()
+
+Talk about his book, exploring C++
+started as an interview book -> but no
+
+let's go through the chapters:
+
+- alignement, struct layout, and the cache
+  - needed for low-level stuffs
+- stack, heap, RAII
+- interlude: fixing memory bugs in production
+  - replacing raw pointers with unique_ptr -> impacts performances: maybe expensive construction/destruction.
+  - we need to be aware of the context when we find memory leaks -> lifetime might impact other functions ,etc.
+- when to copy, when to move ? -> lots of questions
+- looking at swap and value-like/regular types
+- measuring run time in C++
+  - was using quick-bench so far
+- const expressions, safety, and UB
+- C++29: even more on UB ?
+- exploring reflection in C++26
+- a short look at concepts
+- threading primitives introduced in C++11 and beyond
+- modules
+  - can be try on compiler explorer !
 
 ### 🗣️ **Jens Weller**: Closing Panel - Meeting C++ 2026
 
@@ -5246,7 +5538,7 @@ Followed by a Stroustrup quote on natural language as a programming language, fr
 
 [🎥 Video](), [📄 slidedeck]()
 
-<!-- TODO: content -->
+No closing keynote, but a closing panel this year !
 
 #### My takeaway
 
@@ -5326,3 +5618,5 @@ Before publishing:
 After publishing:
 
 - finish own my talk "sysiphus vs. tantalus"
+
+TO me: how about coding a high performance game of life implementation in C++26 ?  -> as a pedagogical support

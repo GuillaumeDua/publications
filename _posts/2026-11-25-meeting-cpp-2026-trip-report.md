@@ -5020,7 +5020,194 @@ Dates as the slide gives them. The wg21 index dates P3589R3 at 2026-07-21 and P4
 
 [🎥 Video](), [📄 slidedeck]()
 
-<!-- TODO: content -->
+#### About Klaus
+
+C++ trainer and consultant, author of *C++ Software Design*, (co-)organizer of the Munich C++ user group, and (co-)chair of the CppCon Back-to-Basics track.
+
+Another talk of this serie
+
+design patterns are everywhere, it's not a boring topic !
+3rd talk on this in a row
+
+The two previous ones: Builder, Factory Method, Bridge and "Design Pattern" itself (1 of N), then CRTP and `std::variant` (2 of N).
+
+This year: 3 differents design patterns
+
+Adapter, Decorator, Expression Templates.
+
+#### Design pattern 1 - adaptors
+
+example: power outlet/plug/socket -> need smthg in between -> an adaptor
+
+1999 GoF
+
+> *"Convert the interface of a class into another interface clients expect.
+> Adapter lets classes work together that couldn't otherwise because of incompatible interfaces."*
+> - GoF, *Design Patterns: Elements of Reusable Object-Oriented Software*
+
+The GoF diagram: a `DrawingEditor` talks to `Shape`, which declares `virtual BoundingBox()` and `virtual CreateManipulator()`.
+`Line` overrides both directly, while `TextShape` holds a `TextView text;` member and forwards `BoundingBox()` to `text->GetExtent()`.
+
+##### Adapter used for duck-typing
+
+- example demonstrating the limit of some reasoning
+
+A `Duck` interface with `quack()` and `fly()`, and a `Turkey` interface with `gobble()` and `fly()` - turkeys don't quack, and they only fly a short distance.
+
+The object adapter: `class TurkeyAdapter : public Duck` holding a `std::unique_ptr<Turkey>`, with `quack()` calling `turkey_->gobble()`.
+Klaus's red annotation on that slide: *probably violates the Liskov Substitution Principle* - a `TurkeyAdapter` is handed out as a `Duck`, but it does not behave like one.
+
+The class adapter variant: `class TurkeyAdapter : public Duck, private WildTurkey`, forwarding to `WildTurkey::gobble()` instead of to a held pointer.
+
+##### standard library adapters
+
+examples from the standard library
+
+The container adaptors, which give a different interface to a sequential container: `stack`, `queue`, `priority_queue`, and the C++23 `flat_set` / `flat_map` / `flat_multiset` / `flat_multimap`.
+`std::stack` is the textbook case: a class template wrapping an underlying container, exposing only a specific set of functions.
+
+pmr vector -> polymorphic allocator is an adapter -> mapping from the old interface to the new one
+
+##### other examples from the standard library
+
+Worked example: `std::accumulate(array.begin(), array.end(), int{})` over a `std::array{1, 2, 3, 4}` gives 10, but the same code over a built-in `int array[]` does not compile, since built-in arrays have no member functions.
+
+supporting c-array with std::begin/end -> common interface to map to whatever interface is already available
+
+The slide's wording: `begin()` and `end()` are function adapters built on an overload set, which is what makes them open for extension (OCP).
+
+Second step of the same example: a hand-written `accumulate(first, last)` with no third argument, deducing the accumulator from `typename InputIt::value_type` - which again breaks for pointers.
+
+iterator traits as adaptor -> specialized for pointers
+
+`iterator_traits` is the compile-time adapter: the primary template forwards to `Iterator::value_type`, the `T*` partial specialization gives `std::remove_cv_t<T>`, and `accumulate` only ever names `iterator_traits<InputIt>::value_type`.
+
+=> Adapters are not OOP-related, it's universal: put something in-between to things
+
+The summary slide: the Adapter helps to adapt an interface to an existing or expected one, is non-intrusive, separates interface from implementation (SRP), and allows the addition of external or third-party types and functions (OCP).
+
+##### Guidelines
+
+- use the Adapter design pattern to adapt any interface to another existing/expected interface
+- expect Adapters in any form: class hierarchies, class templates, (free) functions
+- beware the Liskov Substitution Principle when creating an adapter
+
+#### Design pattern 2 - Decorator
+
+The intent, as the slide quotes it: *"Attach additional responsibilities to an object dynamically. Decorator defines a higher-level interface that makes the subsystem easier to use."*
+That second sentence is the GoF **Facade** intent, not the Decorator one, whose actual wording is *"Decorators provide a flexible alternative to subclassing for extending functionality."*
+
+The GoF diagram: a `Component` with a pure virtual `operation()`, a `ConcreteComponent` implementing it, and a `Decorator` that holds a `component` and forwards to `component->operation()`.
+Concrete decorators either add state or wrap the forwarded call with extra behavior - and they stack.
+
+##### standard library
+
+let's go back to the std::vector example
+
+base classes for all allocators
+
+`std::pmr::memory_resource` is the Component: an abstract interface with a public `allocate` / `deallocate` / `is_equal`, each delegating to a private virtual `do_allocate` / `do_deallocate` / `do_is_equal`.
+
+for instance, if we cannot use dynamic memory -> using the stack only
+
+- use std::pmr::monotonic_buffer_resource buffer
+- vector allocator now use such an allocator
+
+spread to strings -> vector of string
+
+no dynamic allocation here
+
+allocator in an allocator, etc. -> that's decorator
+I just wrap new stuffs in new stuffs -> always preserving the interface
+
+The live example, built up one decorator at a time:
+
+- `std::array<std::byte, 1000> raw;` as the storage, deliberately left uninitialized
+- `std::pmr::monotonic_buffer_resource buffer{raw.data(), raw.size()};` over it
+- `std::pmr::vector<std::pmr::string> strings{&buffer};`, so both the vector and its strings allocate from the buffer
+- `std::pmr::synchronized_pool_resource synchronized_buffer{&buffer};` slipped in between, and the vector points at that instead
+- `std::pmr::null_memory_resource()` passed as the monotonic buffer's upstream, so exhausting the stack buffer throws rather than falling back to the heap
+
+Each step wraps the previous resource and keeps the same `memory_resource` interface, which is what makes the chain a Decorator and not an Adapter.
+
+##### adapter vs decorator
+
+may seem similar at first -> non intrusive wrappers
+
+not the same responsibiltiy
+
+The telltale signs, as the comparison slide puts them: the Adapter converts one interface into another but adds no responsibility, while the Decorator adds responsibility but leaves the interface alone.
+
+still not only limited to OOP
+
+##### Guidelines
+
+- use the Decorator design pattern to attach new responsibilities to an object without changing the interface
+- remember the Decorator design pattern as a non-intrusive alternative to subclassing
+- expect Decorators in many different forms: class hierarchies, class templates, ...
+
+#### Design pattern 3 - expression template
+
+not a classic GoF 1999 design pattern -> but proposed in 1995, not young
+
+Todd Veldhuizen, *Expression Templates*, C++ Report Vol. 7 No. 5, June 1995, pp. 26-31 - presented at the 1994 C++ World Conference in Austin, Texas, and reprinted in *C++ Gems*.
+
+##### dynamic vs. static vectors pseudo implementation
+
+operator+
+
+Starting point: a `DynamicVector` with a free `operator+` that checks the sizes, fills a temporary, and returns it.
+Add a `StaticVector` and that whole body has to be written a second time.
+
+CRTP based class
+
+`template <typename Derived> class DenseVector` with `derived()`, `size()`, `operator[]` and `begin()`/`end()` all forwarding to `Derived`, a private constructor and destructor, and `friend Derived;`.
+`DynamicVector` and `StaticVector` then derive from it, and a single `operator+(DenseVector<Derived1> const&, DenseVector<Derived2> const&)` covers both.
+
+get rid of crappy redundant code with expression template
+
+problem: what is the return type of such an expression/operator ?
+
+Returning a `DynamicVector` means a temporary, so a memory allocation, a deallocation, and potentially expensive copies.
+
+VecVecAddExpr: does not store the result, it is the result !
+It just do whatever is necessary
+
+Its shape, step by step: `VecVecAddExpr<Derived1, Derived2>` stores `Derived1 const& lhs_` and `Derived2 const& rhs_`, derives from `DenseVector<VecVecAddExpr<Derived1, Derived2>>` so it is itself a dense vector, and implements `size()` as `lhs_.size()` and `operator[](i)` as `lhs_[i] + rhs_[i]`.
+`operator+` then returns one of these by value, and `DynamicVector::operator=` takes any `DenseVector<Derived> const&`, resizes, and walks the indices - which is where the addition actually happens.
+
+#### C++20 ranges and views
+
+Let's consider the STL: views composition does not return an owning container
+
+- it returns some view, as a little proxy
+- with some begin/end tho -> so we can keep going with our view composition -> preserves interface 
+- never allocated anything
+- yet can for-loop
+- we just did what was necessary -> minimum effort, lazyly evaluated
+
+The slide version, grown one pipe at a time over a `std::vector<int>` of 1 to 12: `std::views::filter`, then `std::views::transform`, then `std::views::take(3UL)`, then a `print(std::ranges::input_range auto const&)` consuming the whole thing.
+
+It's not really a new idea tho -> it's a classic Gof idea, but which one ?
+
+##### game
+
+A *Who Wants to Be a Millionaire* round: A Adapter, B Decorator, C both, D neither of them.
+
+Answer -> decorator -> wrapped multiples times -> does not change the interface
+
+But ... documented as "range adaptors" XD
+
+Which is the joke: cppreference's own heading for them is **Range adaptors**, and the standard follows the same naming.
+
+Closing note, before the guidelines: design patterns are part of our professional toolbox.
+Followed by a Stroustrup quote on natural language as a programming language, from The Peterman Pod: *"[Even Dijkstra] claimed that the idea of having natural languages as the programming language was idiotic. He's less polite than I am."*
+
+##### guidelines
+
+- use the Adapter design pattern to adapt any interface to another existing/expected interface
+- use the Decorator design pattern to attach new responsibilities to an object without changing the interface
+- Expression Templates are an example for the Decorator design pattern, providing lazy evaluation
 
 #### My takeaway
 
@@ -5102,11 +5289,11 @@ If you enjoyed this trip-report:
 
 Still to attend:
 
-- [ ] 11/28: Klaus Iglberger (11:40), Jens Weller (14:00), the lightning talks (if any ?) and the closing panel
+- [ ] 11/28: Jens Weller (14:00), the lightning talks (if any ?) and the closing panel
 
 Writing:
 
-- [ ] rewrite the raw notes into the report proper -> 4 sections still carry a `<!-- TODO: content -->` marker
+- [ ] rewrite the raw notes into the report proper -> 3 sections still carry a `<!-- TODO: content -->` marker
 - [ ] 12 of the 14 `#### My takeaway` sections are empty
 - [ ] introduction: this year's framing, and what to keep of the recurring-themes list
 - [ ] opening section: keynote/talk/track counts, onsite and remote attendance, sponsors, code of conduct and trust & safety team
@@ -5125,6 +5312,8 @@ To check:
 - [ ] Andreas Reischuck: the talkview link for the summary comment, and whether the Verdigris fork is public somewhere
 - [ ] Guy Davidson, "Profiles are coming": decide whether to keep the slide's dates or the wg21 index ones (they disagree for P3589R3 and P4401R0)
 - [ ] Guy Davidson, "Profiles are coming": the "function summaries" slide still to insert as an image
+- [ ] Klaus Iglberger: "1999 GoF" appears twice in my notes -> the book is 1994, and Expression Templates are 1995
+- [ ] Klaus Iglberger: the Decorator intent quoted on the slide ends with the GoF Facade sentence -> keep the remark, or drop it as off-topic
 
 Before publishing:
 

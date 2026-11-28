@@ -3475,7 +3475,7 @@ Jens's question: what about the mobile experience ?
      bugs into compile errors, drawing on Rust's ownership model.
      Godbolt example linked from the talk page: https://godbolt.org/z/T4evYhf19 -->
 
-[🎥 Video](), [📄 slidedeck]()
+[🎥 Video](), [📄 slidedeck](https://github.com/qnope/ThreadSafe/blob/main/slides.pdf)
 
 #### Who is Antoine
 
@@ -5540,6 +5540,363 @@ let's go through the chapters:
 
 No closing keynote, but a closing panel this year !
 
+Lots of jokes, was nice
+
+#### What about C++26 and national body ballot
+
+- i'm confident that ego will be lefty aside, and problem will be solved
+
+##### What do you think about AI ?
+
+- as we all can see, companies are hiring more and more developers because human matters
+- we opened a box we wont be able to close -> we need to adapt
+- in the next 5-6 years, many new changes -> it accelerate
+- brace yourselves for more destructive things coming
+- Kate: over the past 40 years, peoples claimed so many times that soon, developers wont be needed
+- AI is a hate-and-love relationship: lot of peoples complain about it, but lot will complain if it disappear tomorrow because we all became lazy and don't write much code ourselves
+  - we still need to figure out how to learn new things
+  - our skill matters: we know how things should be: design, arachitecture, etc.
+  - But it's way harder for juniors: will juniors use AI to learn ? do we need to invest more on trainings ? etc.
+- Matt: what matters is passion and caring: if you use AI blindly, it won't end well -> so be very careful. I use AI a lot, it's an accelerator if you manage to tame it.
+  - peoiples can still choose wether or not to use AI -> to work, to learn, etc.
+
+If tyhe bubble pops, there will be heavy consequences. what matters is carring
+
+- slopping large amount of work
+- writing long email or PRs with AI takes a second -> still expect a human to take a long time to read it
+
+##### Mathieu Ropert question: why is the funding drying up ? Compilers ain't improving really fast
+
+Victor Ciura answer:
+
+- C++20 was so huge -> took a long way
+- C++23 was smaller -> but again, death by a thousand cut -> msvc just completed (the way they define complete lolz)
+- there is a struggle -> other company may have dedicated developers working on compilers, that's right
+- but such funding is decreasing, but it's hard to quantify
+- C++ is accelerating
+- for a lot of vendors (including Victor Ciura's team) -> more expectations, especially when it come to security (hardening, etc.) which cause ton of pressure
+- it is consuming capacity -> huge way of large waves of AI assisted content -> like AI-assisted security investitation/hack
+- we need to fix security holes in our code generatorss
+- so we're kinda squeezed here -> security/stabilization vs. new features
+
+Matheus pusz:
+
+- C++ is a community project -> most peoples are enthusiast
+- most compiler are open-source. hiring peoples is not that easy
+- request comes from customers, which makes tons of money on C++, but don't give back nor invest that much
+- if every user would be giving at least a bit, we'd have a great compiler funding and bright future.
+- but that's the reality. if we don't change it, we need to find solution, adapt, evolve
+
+Matt Godbolt:
+
+- it is our responsibility to contribute back to the community
+- we want to keep so many peoples enthusiastic about it
+
+Hana Dusikova
+
+- nvidia has 3000 compiler engineers working on "stuffs"
+
+##### My question: With a new standard embedding tons of nice/interesting features every 3 years, what is your advise to make people keep learning, and companies investing in trainings ?
+As opposed to "we managed to deliver value so far, why do we need the new stuffs ? that's just developers whim"
+
+Matheus:
+
+- that's a concern for many trainers
+- we want to make the future bright, safer
+- our intend are really pure here
+- iso commitee does not create a standard -> it create PRs on a paper
+- peoples provides feedback on those
+- why is smthg not in the standard ? because we don't have enmough to put it in yet
+
+Kate:
+
+- everything has a reason to exists
+- not only because it's easier, faster, simpler, safier -> not only because it's fun
+- who needs lambdas anyway ? it changed the way we write code
+- that's the whole point to go to trainings -> I'll show you why suchj a feature cna help you doing better as what you were doing so far
+
+Hana:
+
+- Because C++ is not complete !
+
+Klaus:
+
+- C++ used to be so complecated, unsafe -> it's not safe anymore
+- what we have today is just the replacement of the old thing, in many and many cases
+
+Matt:
+
+- We all should be excited to be in an industry where we need to learn new stuffs every day
+- but explaining that to your managers is a whole other challenge
+
+Victor Ciura:
+
+- when selling to managers, don't make it as a version: explain business value addition for new features
+- "we need feature X because it will solve this problem we had on this project for years"
+- sell it becouse it useful, not because it's cool
+
+Hana:
+
+- also, peoples don't really want to work anymore with C++11 or 03
+
+##### Would you recommend C++ for a green-field project ? and can we start with Victor for example (lolz)
+
+Victor:
+
+- ive been doing C++ for 25 years so far, and I'm still known as the rust guy in the company
+- this is not "rust or C++" -> the key to success are hybrid project, that can leaves together for years to come
+- Rust does not have to kill C++ -> quite the opposite, it has to live with C++
+- about greenfield project -> it depends on the context: what's the nature of the system, is it smthg with high target for exposure, etc.
+- it's a decision you dont make on a whim like "rust or C++" -> its a collective, deep decision
+- there is no "one recipe" here. No "I will use Rust for a new project because it's cooler"
+- Nothing is isolated -> greenfield is a lie. You'll always have dependencies
+- it's something/decision each team have to make
+- Most important: have seamless interops between components, to ease the pain
+
+Hana:
+
+- use the right tool for the right project
+
+##### can C++ can be proclamed as complete at some point ? what do you believe is missing at this point 
+
+Hana:
+
+- constexpr
+- cobol is still enabled -> OOP cobol too
+- memory safety now is a problem right now, but tomorrow there will be new vulenrabilityes that will matter most
+
+Matheus:
+
+- if it was complete, it would decay/deplete fast
+- C++ is a beautiful, expressive, complexe project.
+- it's fast, provides us a lot of power
+- other language does not allow library delopers to express interfaces in such a nice, detailed way
+
+##### followup: is the goal of C++ to cover all programming paradigm
+
+Klaus:
+
+- even when the STL was added in 1984 -> functional-programming inspired -> already a multi-paradigm language
+
+Hana:
+
+- check the Quantum C++ talk by Brice
+
+##### which programming paradigm would you like to add the most to C++
+
+Matt:
+
+- it's already an always growing language
+- one can still create some eDSL -  embedded domain specific language
+- I can't imagine smthg that's not expressible in C++
+
+Klaus:
+
+- data-oriented design is always here
+
+##### what have you learned on the last 3 days that you'd like to share with us all
+
+Matt
+
+- how to apologize (kate gregory lightning talk)
+- how to get diagnosed (kate gregory talk)
+- C++ stuffs -> had a great time
+- but also non-c++ related stuffs
+
+Victor Ciura
+
+- kate talks were insightful about myself
+- Denis's talk was great
+- I learned a lot about how network communication in games
+- coolest thing: in the hallway, tchating with peoples over snacks and lunch -> that's a cool fun achievemnet too
+
+Klaus
+
+- there's always something new to learn !
+
+Kate:
+
+- design pattern are 32 years old -> but I own a pattern language that fit architecture book -> help people work
+- I learned today that not the GoF book content matter, but what really matters is the undelrying general ideas
+
+Hana:
+
+- how peoples presents, inspire others, etc.
+
+Jens:
+
+- a lot through various talks.
+- (joke) A great example for UB -> one of the package/parcel from a sponsor is now in an undefined state since it never arrived, wrong adress, it's somewhere in Berlin now. tons of emails between the people who sent it, the sponsor, the hotel. Hotel even checked the security camera footage: nobody showed up. nobody was able to bring that package. it's interesting to understand how that process is implemented.
+- I also liked the keynote about how to do libraries
+- kate's keynote about diagnosis, perspective, reality as a construct was really insightful and impacting
+
+##### how do you stay relevant ? any advise to share to young developers ?
+
+Kate:
+
+- passion. find a passion, and trust it
+
+Matt:
+
+- agree with Kate. have to come from within
+- "how do I learn X ?" -> find something you love, and use X to achieve it. For instance, create a video game.
+- As school, geography for instance might not be something you're into, because you don't have the motivation
+- as a career, find stuffs you're interested into, and what feed your passion
+
+Victor:
+
+- take some risks to jump into thing
+- dont be scared to try new stuffs
+- say "yes" more than you should -> don't miss opportunities
+- if you just retreat as a reflex -> you will miss lots of opportunities
+- it's ok to realize you got more than you can chew and ask for help
+
+Klaus:
+
+- give a talk ! user-group, conference, etc. -> great way to learn about a specific topic
+
+Matheus:
+
+- im doing C++ for fun and living
+- if you're stuck on some legacy project -> try to go outside. find open-source project, start a side project. Find passion about it
+- passion will catch you, it will always be there, it will grow
+
+##### mathieu again: 7 years: pandemis, 2 wars, faschism: real question: performance or ABI portability ? choose one, no shallow answer
+
+- if you're stuck with a 44 years old binary -> then you have bigger problem than ABI compatilbili
+- use package managers, you won't have anymore ABI problems anymore.
+- there's no easy answer
+- C++ as as standard does not have an implementation -> it's only specs
+- if you dont want your customer to complain about your code -> just use `consteval` (Matheus)
+- compilers providers break the ABI more often that you think
+- every part of your program can be observed right now - especially with reflection - flags, compilation arguments, etc. can break the ABI.
+  - if everything can be observed -> then everything can break
+  - so you have to recompile everything, from time to time
+- even msvc guide says "yes, we should break the ABI. stay tune"
+
+##### any advise for some junior developers who want to bridge the gap between toy example to real project
+
+- fake it until you make it
+- create some side project if you have the luxury of time -> if you like them, it'll become obsessive, and great to learn -> dont down toy examples
+- try it anyway -> but yeah, that's easy to say
+- playing enough with that toy -> you will discover bugs and limitations -> working toward not only toward reporting those bug, but also working on fixing such points.
+- from toys you can discover a lot. a lot of peoples started reporting bugs on OS projects, then creating small PRs, then become significant projects constributors. not in one night, but on the long run, that's a whole process carried by passion.
+- if you don't understand what's under the hood, then try to create your own implementation
+  - this is the best way to understand how things work under the hood
+  - so the best way to then use such features in production
+
+##### C++ challenges: features take very long to be delivered/implemented
+
+- 5 questions again, psme peoples states that the languages was moving too fast. Now you're stating it's moving too slow
+- that's 2 different point of view
+- how to deliver faster ? I dont know
+- the entire cycle is 45 days -> meeting 3 times a year -> 15 meetings, 40 hours
+- if you think it's not fast enough -> then I dont know how to do more
+- C++ is always about having detailed, well-working stuffs, forecasting issues, etc. so this takes time, as compared to other languages like java. e.g can we have both X and Y rather than choosing ? e.g performance and safety, etc.
+- we need to choose what we stnadardize: for instance, for nwetworking there are plenny of libraries. what do you want to standardize ? sockets ?
+- Discussion take longer when peoples have different interest, industry, etc.
+- Matt: perhaps we could had a package manager
+- Victor: we shouldt have this, we should have such pressure on standardizing things fast. it's just a symnptom that we don't have  centralize registry for C++. we don't have a centralized package manager, or anything that'd become a de-facto stnadard.
+- we don't have a supply chain either
+
+##### What about C++20 modules ? no compilers really support it. Do you really think `import std;` will be available soon ? or is that a failure ?
+
+Hana:
+
+- cmake released a support without magic flags
+- clang released smthg yesterday
+- gcc is moving too
+- msvc is probably the best
+- it just takes longer
+
+Jens
+
+- modules are coming
+- it dpeneds on the plateform you use
+  - even clang and gcc made greata progress
+  - it takes time to the community to move to new features -> perhaps it will take 10 years to the community to widely adopt such a feature
+
+Victor:
+
+- the toolchains are catching up on recent version
+- but we can also be pessimistic: msvc had such features for years now, but they are not widely adopted for now
+- look at all the legacy, old project that can't really use module because it's monolithic
+
+matheus:
+
+- `import std;` is a game changer, use it
+- if you have tons of dependencies, you may expect some troubles tho
+- but it's becoming better
+
+##### In OOAD, we used to have clear cut steps to approach a real-world problem that starts from writing usecases in plain English, identifying nouns and verbs as classes/methods, identifying relationships, applying SOLID/G4 design patterns etc on the top of it. How do we approach with multiparadigm now?
+
+##### what makes a library a good cancidate for standardization
+
+hana:
+
+- anything that user can implement on their own should be here
+- not much else
+
+Klaus:
+
+- if there's only one way to do that thing. otherwise, I prefer have multiples libraries
+
+Matheus:
+
+- C++ is an international stnadard, used by companies to communicate using libraries.
+- vocabulary types
+- for instance if we talk about networking: perhaps ok for IPs.
+- what matter are correct interfaces
+
+##### What's the next big thing
+
+Matheus:
+
+- units
+- pattern matching
+
+Hana:
+
+- evenrything constexpr
+
+Kate:
+
+- I second pattern matching
+
+Jens:
+
+- I think the correct answer is "contracts" (laughs)
+
+##### how much do you think about language feature have to be super stable because it have to be set in stone ? while libraries can changes
+
+hana:
+
+- identifier as a keyword -> create a path to create new keywords in the future, but for now it's hard to do
+
+Kate:
+
+- Carbone: we will keep the ability to break existing code for ever, and that's why I got part of that
+
+Victor:
+
+- I really wish we could just accept the fact that the only way is addition, but for now i'll run
+
+Klaus:
+
+- we can have many things in the stnadard, but it has to be proven
+
+Matheus:
+
+- I trhink we take the right decision: not ship library feature at the same time as shipping language feautre for the same thing.
+  - for instance, for coroutines, beside std::generator
+
+##### other insights
+
+- c++ is not as unsafe as most peoples might think
+  - and you still can use MISRA etc. -> recent release is not ideal, but it's a huge improvement for automotive for example
+
+
+
 #### My takeaway
 
 <!-- TODO -->
@@ -5576,6 +5933,8 @@ If you enjoyed this trip-report:
 ---
 
 ## todo
+
+All slides are or will be available at https://meetingcpp.com/mcpp/slides/
 
 <!-- working section: I'll drop it before publishing ofc -->
 
@@ -5619,4 +5978,10 @@ After publishing:
 
 - finish own my talk "sysiphus vs. tantalus"
 
-TO me: how about coding a high performance game of life implementation in C++26 ?  -> as a pedagogical support
+---
+
+To me
+
+- how about coding a high performance game of life implementation in C++26 ?  -> as a pedagogical support
+- check https://www.davidjpphillips.com/
+

@@ -733,11 +733,11 @@ Dresden C++ usergroup host
 
 [🎥 Video](), [📄 slidedeck](https://github.com/arBmind/2026-using-coroutines-en)
 
-Issue with the sounds on the livestream -> no sound for the first ~10 minutes, so I had a look at Dušan Jovanović (Track C, Jade), "The Algebra Behind Great C++ APIs"
+WARNING: Issue with the sounds on the livestream -> no sound for the first ~10 minutes, so I had a look at Dušan Jovanović (Track C, Jade), "The Algebra Behind Great C++ APIs"
 
 #### What I missed in those first ten minutes
 
-Recovered from the deck, not from the room.
+WARNING: Recovered from the deck, not from the broadcast.
 
 The framing: *C++20 coroutines, without any plumbing* - a practical use, not a language-lawyer tour, showing the minimum machinery because knowing where it lives matters, not because it is the story.
 
@@ -879,7 +879,7 @@ struct std::coroutine_traits<void, Args...> {
 
 #### Lifetime with coroutines
 
-A section I also missed, and the one with the actual trap: **coroutines may outlive the data**.
+From the deck, with no notes of my own on it. The one with the actual trap: **coroutines may outlive the data**.
 
 - the tempting form is a coroutine *lambda* -> the captures are members of the closure, so invoking it is a coroutine member call
 - what happens: the closure is created, calling its coroutine `operator()` returns a coroutine whose `this` is that closure, the caller returns and destroys the local closure, and the body then reaches through a dangling `this`
@@ -1211,6 +1211,8 @@ experienced a bit of lagg on this talk, and low quality video
 [🎥 Video](), [📄 slidedeck](https://meetingcpp.com/mcpp/slides/2026/CompileTimeFinal1383.pdf)
 
 
+A personal project, built over 2023-2024.
+
 AUTOSAR rules
 failure can cause loss of lifes
 
@@ -1232,6 +1234,33 @@ What should be known at compile time:
 - sections 1 to 3 below are the compile-time half, 4 and 5 are about keeping it predictable at run time
 
 #### 1 - message and signal model
+
+Signals, messages and dependencies are all known before the code runs -> express them as types, and let the compiler do the work.
+
+Each DBC field becomes one small struct, generated from the signal line:
+
+```cpp
+// name, unit, receiver
+struct propertyName_EngineSpeed {
+    static constexpr std::string_view value    {"EngineSpeed"};
+    static constexpr std::string_view unit     {"rpm"};
+    static constexpr std::string_view receiver {"Vector__XXX"};
+};
+
+// physical = raw * factor + offset
+struct factorOffset_EngineSpeed {
+    static constexpr float factor {0.125f};
+    static constexpr float offset {};        // 0
+};
+
+// the [min|max] valid range, used by MinMaxTest in the message type
+struct minMax_EngineSpeed {
+    static constexpr float min {};           // 0
+    static constexpr float max {8031.875f};
+};
+```
+
+- 💡 why a struct at all: C++17 accepts neither strings nor floats as non-type template parameters, so each value travels as a `static constexpr` member and **the struct itself becomes the template argument**
 
 Message content as a compile-time collection
 
@@ -1295,6 +1324,7 @@ void decode(MSG& msg, const Input& input)
 ```
 
 - one `decode()` for every message type, and zero per-signal code
+- wrong types fail to compile
 
 The operation itself:
 
@@ -1397,7 +1427,11 @@ handleMsg<MessageEEC1>(frame);
 
 #### 4 - runtime model
 
-- directed single-producer/single-onsumer lock-free queues.
+> *"I expect real-time experts to be a bit nervous by now: real-time concerns have been ignored."*
+
+The key, as he frames it: consider the system as a set of single-threaded modules.
+
+- directed single-producer/single-consumer lock-free queues.
 - when a module has work, it gets a thread from the pool, processes, and returns
 - a module never runs concurrently, runs then returns, and owns all its objects
 - single-threaded means never concurrent: inside a module, everything is sequential and predictable

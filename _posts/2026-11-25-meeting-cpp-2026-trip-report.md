@@ -5583,14 +5583,20 @@ you dont apologize to get a response !
 
 - the slide's own closing line: "Doesn't matter. You don't apologize to get a response. You apologize because it is the right thing to do."
 
-#### ⚡ **Jan Wilczek** SFINAEP - stop freaking do this in all  emerging presentations
+#### ⚡ **Jan Wilczek**: SFINAEP - Stop Freaking (do this) IN All Emerging Presentations!
 
 [🎥 Video](), [📄 slidedeck]()
 
 top N mistake to avoidin technical presentations
 attended a lot of C++ conferences and talks -> want to share about recurring mistakes
 
+Jan Wilczek, thinkcell.
+
 CppCon has a dedicated workshop to learn how to talk about tech -> it's 420$ this years !
+
+The slide: *Talking Tech 2026*, a two-day on-site workshop led by Sherry Sontag, Phil Nash and Peter Muldoon, with John Pavan joining in.
+At the Gaylord Rockies, 09:00-18:00 MDT, Saturday and Sunday 12-13 September 2026, immediately prior to the conference, lunch included.
+Participants get class time to present, priority going to people preparing to present at this year's CppCon.
 
 - practice tons of time alone, reheas like 5 times at least 
 - dont apologize ufront
@@ -5606,7 +5612,14 @@ CppCon has a dedicated workshop to learn how to talk about tech -> it's 420$ thi
 - talk slowly
 - fit into the given time !
 
-#### ⚡ **TODO**: C++ - the expert system language
+The named slides:
+
+- *CRTP: CReating The (slides but not) Practicing* -> the rehearsal mistake, over a photo of Steve Jobs on stage
+- *Don't Apologize* -> "I'm apologize upfront for...", "I'm sorry for (not) doing the presentation about ...", "I'm sorry for not rehearsing"
+- a deliberately plain example slide: one header, one line of text, five lines of code
+- *A word on slide content* -> don't have any sentences on the slide; people won't manage to read them anyway, or while reading them they lose track of what you say, or you just read the slides verbatim. That slide breaks its own rule, in four full sentences.
+
+#### ⚡ **Henrik Vallgren**: C++ - The Expert System Language
 
 [🎥 Video](), [📄 slidedeck]()
 

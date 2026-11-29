@@ -689,14 +689,14 @@ From fortress to forum -> make easy to work with (project, peoples, etc.)
 
 The professional product checklist, which is the whole talk on one slide, the 11 tips mapped onto the six stages:
 
-| stage | tips |
-| --- | --- |
-| 1 - discovery | 1: unique naming, great README |
-| 2 - evaluation | 2: green master, matrix CI |
-| 3 - understanding | 3: Diátaxis documentation |
-| 4 - integration | 4: Compiler Explorer links<br>5: CMake + Conan/vcpkg |
-| 5 - contribution | 6: issues, discussions, empathy<br>7: GitHub Codespaces |
-| 6 - community | 8: release blogs, not just tags<br>9: build contributor CVs<br>10: AI policy + LLM doc drafting<br>11: proactive evangelism |
+| stage             | tips                                                                                                                        |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 1 - discovery     | 1: unique naming, great README                                                                                              |
+| 2 - evaluation    | 2: green master, matrix CI                                                                                                  |
+| 3 - understanding | 3: Diátaxis documentation                                                                                                   |
+| 4 - integration   | 4: Compiler Explorer links<br>5: CMake + Conan/vcpkg                                                                        |
+| 5 - contribution  | 6: issues, discussions, empathy<br>7: GitHub Codespaces                                                                     |
+| 6 - community     | 8: release blogs, not just tags<br>9: build contributor CVs<br>10: AI policy + LLM doc drafting<br>11: proactive evangelism |
 
 TIP: dont try to implement all 11 tips at once -> baby steps, incremental improvements
 
@@ -735,6 +735,44 @@ Dresden C++ usergroup host
 
 Issue with the sounds on the livestream -> no sound for the first ~10 minutes, so I had a look at Dušan Jovanović (Track C, Jade), "The Algebra Behind Great C++ APIs"
 
+#### What I missed in those first ten minutes
+
+Recovered from the deck, not from the room.
+
+The framing: *C++20 coroutines, without any plumbing* - a practical use, not a language-lawyer tour, showing the minimum machinery because knowing where it lives matters, not because it is the story.
+
+Then an animated walk through what a coroutine is:
+
+- a plain function becomes a coroutine as soon as it contains `co_await`
+- which then also requires `co_return`, which usually requires a special return type, which someone has to resume, and the result ends up wrapped in that task
+- frame by frame: the caller invokes, the coroutine allocates a frame and copies its arguments, `co_await` suspends while the frame keeps the state, `resume` supplies the value, `co_return` stores the result, the caller continues, and the frame is destroyed with the task
+
+And the `Awaiter` interface itself, which is the only piece of plumbing the rest of the talk relies on:
+
+```cpp
+struct Awaiter {
+    // should return false or no await happens
+    bool await_ready() const;
+
+    // decide what happens on suspension
+    // a) last call to resume returns
+    void await_suspend(std::coroutine_handle<> handle);
+    // b) on false nothing happens, true like void
+    bool await_suspend(std::coroutine_handle<> handle);
+    // c) returned coroutine is resumed
+    std::coroutine_handle<> await_suspend(std::coroutine_handle<> handle);
+
+    // return result of co_await expression
+    auto await_resume();
+};
+```
+
+👉 the awaiter chooses who runs next, through what `await_suspend` returns:
+
+- `std::noop_coroutine()` -> back to the last resumer
+- `continuation` -> immediately resume the `co_await`ing coroutine
+- some other handle -> transfer control to that coroutine
+
 #### 1st use case: hourglass app -> using QNetworkAccessManager with coroutines
 
 - redmine + hourglass -> http/rest -> QT
@@ -754,11 +792,39 @@ stack:
 - connect to finished signal -> get reply
 - nice, but always end in some "callback hell"
 
+The callback version, step by step on the slide: handle every network error and abort, evaluate the HTTP status, parse the body as JSON, process the result, and keep the reply alive for the next request.
+
 #### How to improve
 
 NetworkTask for CoRoutine
 
-(See slide with code example)
+```cpp
+struct NetworkTask {
+  std::coroutine_handle<> handle;
+  struct promise_type {
+    // ...
+    auto await_transform(QNetworkReply *reply) {
+      struct Awaiter {
+        QNetworkReply *reply;
+        bool await_ready() { return reply->isFinished(); }
+        void await_suspend(std::coroutine_handle<> handle) {
+          QObject::connect(reply, &QNetworkReply::finished, [handle]() { handle.resume(); });
+        }
+        auto await_resume() const noexcept -> ResponseVariant {
+          // ...error handling...
+          auto body = reply->readAll();
+          return QJsonDocument::fromJson(body);
+        }
+      };
+      return Awaiter{reply};
+    }
+  };
+};
+```
+
+- `await_transform` is the hook: it is what lets you `co_await` a bare `QNetworkReply*`
+- `await_ready` is just `isFinished()`, `await_suspend` connects to the `finished` signal and resumes from it, `await_resume` does the error handling and the parsing
+- the caller side then reads as one policy: set the updating state, await the user, await the activities, await the active tracker with its expected not-found case, mark the account live. Three network waits, top to bottom.
 
 - simple, small, straight-forward
 - coroutines are binding together all the part we have, to avoid obfuscating our code with complex stuffs.
@@ -784,11 +850,48 @@ Core loop
 
 Show some code with the windows thread API.
 
+- `QueueUserAPC`, in Microsoft's own wording on the slide: queueing is a *request*, it does not interrupt arbitrary user-mode code
+- the target thread only runs the callback when it enters an alertable wait, which is why the worker loops on `SleepEx(INFINITE, TRUE)`
+- before coroutines, `DuplicationController` owned explicit main, render and capture thread abstractions: a captured frame became a lambda queued to the render thread, which either kicked capture directly or queued another lambda to the main thread
+
 With coroutine, we end up with a simpler solution: simpler to implement, simpler to read, simpler to understand
 
 Show some code about how to encapsulate the winders thread API with coroutines
 
+- the awaitable holds a `HANDLE`; `await_ready` always returns false, `await_suspend` takes the coroutine handle, `await_resume` yields nothing
+- the handle's address is cast to an `ULONG_PTR` and queued as the APC payload; the callback reconstructs the handle and resumes it, on the target thread
+- and the whole return type is one specialization, so the coroutine can just return `void`:
+
+```cpp
+template<typename... Args>
+struct std::coroutine_traits<void, Args...> {
+    struct promise_type {
+        void get_return_object() noexcept {}
+        auto initial_suspend() noexcept -> std::suspend_never { return {}; }
+        auto final_suspend() noexcept -> std::suspend_never { return {}; }
+        void return_void() noexcept {}
+        void unhandled_exception() {}
+    };
+};
+```
+
 (see slides for more code examples)
+
+#### Lifetime with coroutines
+
+A section I also missed, and the one with the actual trap: **coroutines may outlive the data**.
+
+- the tempting form is a coroutine *lambda* -> the captures are members of the closure, so invoking it is a coroutine member call
+- what happens: the closure is created, calling its coroutine `operator()` returns a coroutine whose `this` is that closure, the caller returns and destroys the local closure, and the body then reaches through a dangling `this`
+- the frame survived; the captures did not move into it just because the body looks local
+- 👉 prefer a named, non-capturing coroutine taking its state **by value** -> value parameters are copied or moved into the frame by the coroutine rules
+- for objects that cannot be copied, set up explicit shared ownership or a cancellation protocol. A raw `this` capture establishes no lifetime.
+
+#### Recap
+
+- hourglass app -> use Qt networking and signals
+- desktop duplicator -> use Win32 UserAPCs
+- hints -> be aware of the lifetimes
 
 #### Where are your low-hanging coroutines ?
 
@@ -806,10 +909,13 @@ play more with coroutines
 - read the flow
 - respect the lifetime
 
+The closing line, verbatim: *"Start small. Read the flow. Respect the lifetime."* - Andreas Reischuck, HicknHack Software GmbH.
+
 From questions:
 
-- How slides are built ? Slidery, a javascript framework (to be confirmed) + AI for animation
-
+- How slides are built ?
+  - **Slidev**, driven from a single `slides.md`
+  - and AI for animation
 
 #### My takeaway
 

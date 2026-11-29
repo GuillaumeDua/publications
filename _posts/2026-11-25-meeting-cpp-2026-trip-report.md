@@ -5488,8 +5488,11 @@ genuine apologize -> not something cultural
 
 - not "sorry im late"
 - "pardon me", "excuse me", "sorry"
+- not "sorry for keeping you here listening to me complain" -> don't say sorry when you mean thank you (cartoon on the slide: say "thank you for listening", not "sorry I'm just rambling")
 
 No, it's all about you did something wrong, and you will apologize
+
+- you did something really wrong, and you've decided it's time to acknowledge that
 
 - offer apologize, and regain the friendship
 
@@ -5498,9 +5501,24 @@ No, it's all about you did something wrong, and you will apologize
 - I apologize
 - for some spe
 
+The five, from the slide:
+
+- I apologize
+- For [specific action]
+- Statement of wrongness -> without excuse or minimization
+- Acknowledgement of damage
+- Intent of doing better -> not just hope
+
+And what it is not: it does not ask for forgiveness or moving on.
+
 ##### I
 
 do not ask, you just give apologies
+
+- just "sorry" can mean more like regret -> "I wish it didn't happen", "I wish you had taken it better"
+- "sorry" and "I regret" centre how **you** feel
+- apologizing is a ritual action in our society, understood to include accepting that you were wrong
+- "I owe you an apology" and "I would like to apologize" are not apologies -> they are how you get the meeting to deliver the apology
 
 ##### for
 
@@ -5508,11 +5526,17 @@ you may not know why some people is angry -> you need to find out
 
 be specific
 
+- not "for anything I may have done", "for everything I did", "for my part in this unpleasantness"
+- specific: "for not believing you", "for joining in the gossip", "for undermining your leadership", "for lying about you to [person]"
+
 ##### statement of wrongness
 
 You may thing it was the rtight thing to do -> do not explain
 
 if you think you did nothing wrong, then dont apologize
+
+- "I should not have done that", "it was wrong to do that", "this was wrong"
+- not "I was acting in good faith", "I really thought it was true", "anyone could have done the same", "I was lied to myself"
 
 ##### acknowledgement of damage
 
@@ -5520,11 +5544,23 @@ You action have consequences
 
 avoid creating tensions and dramas in our communities
 
+- do not say "made you" -> "this made you upset", "this made you react badly"
+- centre the facts you know about the person, not their feelings -> "this put your employment in jeopardy" (whether they got fired or not), "this slowed your project considerably" (even if it worked out in the end), "this created tension and drama in our community"
+- regret or sadness about the damage is fine, as long as it stays secondary to the fact that you were the one who contributed to it
+
 ##### intent of doing better
+
+- "I will try my best to never repeat these actions"
+- not "this mistake", not "to be more careful who I trust", nor anything else that blames another
+- do not say hope -> you do not "hope to do better", you **plan** to do better, and will **work hard** and try to do better
 
 ##### There is no part 6
 
 you just stand there
+
+- do not ask for forgiveness -> "please forgive me", "can you ever forgive me"
+- do not talk of moving on, of putting this whole thing behind us, or of still being friends / finding a friendship again
+- just stand there: apologize in all 5 parts, then listen
 
 ##### they might do anything
 
@@ -5532,9 +5568,20 @@ silence ? you need some escape sentence
 
 "i forgive, but won't forget"
 
+- "apology accepted"
+- apologize back for the things they did wrong
+- acknowledge it was hard for you too
+- forgive you
+- tell you "I forgive, but I don't forget" -> which is not really forgiving
+- ask you a ton of questions
+- unload a pile of anger and emotion -> you do not need to engage with this if you don't want to
+- walk away
+
 ##### conclusion
 
 you dont apologize to get a response !
+
+- the slide's own closing line: "Doesn't matter. You don't apologize to get a response. You apologize because it is the right thing to do."
 
 #### ⚡ **Jan Wilczek** SFINAEP - stop freaking do this in all  emerging presentations
 

@@ -135,9 +135,7 @@ Meeting  C++ started in 2012
      Follows a user through six stages - Discovery, Evaluation, Understanding, Integration, Contribution,
      Community - with mp-units as the running example, and ends on a checklist of eleven changes. -->
 
-[🎥 Video](), [📄 slidedeck]()
-
-<!-- TODO: content -->
+[🎥 Video](), [📄 slidedeck](https://meetingcpp.com/mcpp/slides/2026/Why%20Great%20C%2B%2B%20Libraries%20Fail%20%28And%20How%20to%20Fix%20That%29389888.pdf)
 
 "11 tips to elevate from repo to professional product"
 
@@ -156,7 +154,7 @@ Why some projects fails, and how to improve that ?
 - builder are people who identify problems no one assigned them to solve
 - the specific pursuite matters less than the fact that you chose it yourself
 
-#### 1
+#### Why open source ?
 
 Choose:
 - the project you're interested in.
@@ -167,6 +165,8 @@ Choose:
     - no customer requirements, no company coding standards
   - you need a mission
     - otherwise, it might become another boring job -> and you have a life, perhaps a family, etc.
+
+👉 the slide's closing line: *"Open source is rarely about the money."*
 
 C++ libraries are great, but often frustrating to use
 Technical excellence != project excellence
@@ -391,7 +391,18 @@ Provide release tags for your library -> stabilite guarantee
 - lot of libraries have cmake written not for consumption -> hard to be consumed by others -> "asocial libraries"
   - build.sh script
   - no cmake exported target
-  - no ... (FILL WITH SLIDE)
+  - no package manager recipe
+  - obscure or home-grown dependencies
+  - hardcoded compiler flags
+
+The social library, on the other side of the same slide:
+
+- well-known build tools and dependencies
+- `find_package()` + namespaced targets
+- a recipe on vcpkg and/or Conan Center
+- out-of-source builds, CMake Presets support
+- the user's flags are respected
+- 👉 *"Provide the integration you wish you had as a user."*
 
 Seamless integration
 
@@ -539,8 +550,13 @@ The worlflow
 benefit
 
 - faster
+- the slide's own qualifier: faster than writing it cold, but *"still nowhere near 10 minutes a page"*
 
-(SEE SLIDE)
+What LLMs are great at, per the same slide:
+
+- text generation and prose polishing
+- simple reasoning and examples
+- converting bullet points to flowing text
 
 Warning: some users are allergic to AI, and will stop at the first sentence that sounds like AI.
 
@@ -637,6 +653,16 @@ Empower others
 
 About burnout
 
+- 👉 the slide's one-liner: *"Protect your time and energy."*
+
+And the slide that follows it, *What does success look like?*, on defining your vision:
+
+- adoption -> X companies using it in production ?
+- standardization -> proposing it to ISO C++ ?
+- community -> a happy, respectful user base ?
+- education -> becoming the "learn by contributing" project ?
+- 👉 *"Show it off: you built something great, don't hide it!"*
+
 #### back to the initial question: "which project should I contribute to learn modern C++ ?"
 
 Green flags:
@@ -660,6 +686,17 @@ when reviwering PRs
 From fortress to forum -> make easy to work with (project, peoples, etc.)
 
 #### Conclusion
+
+The professional product checklist, which is the whole talk on one slide, the 11 tips mapped onto the six stages:
+
+| stage | tips |
+| --- | --- |
+| 1 - discovery | 1: unique naming, great README |
+| 2 - evaluation | 2: green master, matrix CI |
+| 3 - understanding | 3: Diátaxis documentation |
+| 4 - integration | 4: Compiler Explorer links<br>5: CMake + Conan/vcpkg |
+| 5 - contribution | 6: issues, discussions, empathy<br>7: GitHub Codespaces |
+| 6 - community | 8: release blogs, not just tags<br>9: build contributor CVs<br>10: AI policy + LLM doc drafting<br>11: proactive evangelism |
 
 TIP: dont try to implement all 11 tips at once -> baby steps, incremental improvements
 
@@ -694,7 +731,7 @@ Dresden C++ usergroup host
      Practical C++20 coroutines in two scenarios: simplifying REST API data acquisition, and restructuring
      asynchronous procedure calls on Windows. -->
 
-[🎥 Video](), [📄 slidedeck]()
+[🎥 Video](), [📄 slidedeck](https://github.com/arBmind/2026-using-coroutines-en)
 
 Issue with the sounds on the livestream -> no sound for the first ~10 minutes, so I had a look at Dušan Jovanović (Track C, Jade), "The Algebra Behind Great C++ APIs"
 
@@ -1065,7 +1102,7 @@ experienced a bit of lagg on this talk, and low quality video
      Pitch line from the page: "Can the compiler verify not only your types, but your entire system
      architecture?" -->
 
-[🎥 Video](), [📄 slidedeck]()
+[🎥 Video](), [📄 slidedeck](https://meetingcpp.com/mcpp/slides/2026/CompileTimeFinal1383.pdf)
 
 
 AUTOSAR rules
@@ -3083,7 +3120,7 @@ personnal note: about std::hive, I remember reading the first revision of the pa
      Running untrusted compilers at scale: sandboxing, the storage problem and the content-addressable
      filesystem that fixed it, operational stories, and recent features. -->
 
-[🎥 Video](), [📄 slidedeck]()
+[🎥 Video](), [📄 slidedeck](https://mattgodbolt.github.io/ce-2026-talk)
 
 "have you ever heard of compiler explorer" XD
 "there won't be some code on the slides"
@@ -4196,7 +4233,7 @@ Antoine nailed it ! First talk at a meetingcpp conference, he was so stressed, a
      Compilation speed: language features that slow compilers down or speed them up, the pitfalls, and
      measurements from in-house applications. -->
 
-[🎥 Video](), [📄 slidedeck]()
+[🎥 Video](), [📄 slidedeck](https://codeberg.org/DanielaE/Slides/raw/commit/efcb8bc2328426937be89e61b93c54d06c853d31/pdf/same-c%2B%2B-but-faster-meetingcpp-2026.pdf)
 
 #### About me
 
@@ -4488,7 +4525,7 @@ However, I'm really excited about playing/testing with modules right now ! Espec
      C++26 reflection looks like a good fit to get rid of that complexity: both parts are introduced,
      then ideas to improve the implementation. -->
 
-[🎥 Video](), [📄 slidedeck]()
+[🎥 Video](), [📄 slidedeck](https://github.com/arBmind/2026-qt-moc-reflection-en)
 
 #### Qt MOC
 
@@ -5637,7 +5674,7 @@ Personnal notes:
 - the speaker was so stressed ! better luck next time ❤️
 - like always, make me want to create yet-another-implementation of the game of life !!!
 
-[🎥 Video](), [📄 slidedeck]()
+[🎥 Video](), [📄 slidedeck](https://meetingcpp.com/mcpp/slides/2026/ExpertSystemFinal239642.pdf)
 
 About the game of life
 
@@ -6378,7 +6415,8 @@ To check:
 
 Before publishing:
 
-- [ ] fill the 16 `[🎥 Video]()` and `[📄 slidedeck]()` pairs, once Meeting C++ publishes them
+- [ ] fill the 22 `[🎥 Video]()` links, once Meeting C++ publishes the recordings
+- [ ] 14 `[📄 slidedeck]()` are still empty -> those decks are not on <https://meetingcpp.com/mcpp/slides/?year=2026>, so check again later
 - [ ] replace the cover image -> the placeholder is the conference's own title card, reuse rights not stated
 - [ ] rename the file to the real publication date
 - [ ] remove the post from `exclude:` in `_config.yml`
@@ -6390,8 +6428,9 @@ After publishing:
 
 ---
 
-To me
+To me:
 
+- check what Matt used for his slides https://mattgodbolt.github.io/ce-2026-talk/#/, seems better than `Marp` ?
 - how about coding a high performance game of life implementation in C++26 ?  -> as a pedagogical support
 - check https://www.davidjpphillips.com/
 

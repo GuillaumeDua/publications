@@ -5860,23 +5860,56 @@ photon canon in the back of a tube
 not even talking about DSP (digital signal processor)
 super simple black and white
 
+- the slide: an electron gun at the back, two deflection coils, phosphor on the curved front
+
 - sweep the beam -> to be how bright at any point in time
 
+- three levels in the signal: white, black, and *sync* below black
+- one staircase of grey steps = one line
+- 312½ lines per field
+
 some bizare patterns for specific patterns: go back to line, go back to the top of the screen
+
+- H sync -> a pulse below black between two lines
+- V sync -> its own pulse train at the end of a field, wide pulses then narrow ones
 
 worked for years, until someone wanted to add some colours
 
 - needed a hack -> the phase of the wiggle tell what color is use: brightness, size = saturation, phase = hue
 
+- the wiggle rides on top of the brightness signal, so a black and white set just ignores it
+- slide footnote: *"Wiggle not to scale. The real one is 4.43 MHz: 230 cycles a line."*
+
 hue is an angle
+
+- phase is an angle too -> the colour burst, continued: one cycle = once round the circle
+- so colour is an arrow in the UV plane: angle = hue, length = saturation
 
 NTSC
 
+- **N**ever **T**he **S**ame **C**olour -> a phase error turns into a hue error, on every single line
+
 - germans invented PAL: phase lanternating line
+
+- odd lines: just like NTSC, still wrong
+- even lines: sent with V flipped, so the error of one line cancels the error of the next
 
 Why do I care ? emulations are too nice, it does not reflect what we remember, it's not legit, not the same
 
+- the slide puts two emulator screenshots side by side: "Too nice" and "PAL simulation"
+
 - we want something that is authentically aweful !
+
+Then a slide titled *"It got out of hand"*: a desk covered in boards, a scope probe on a BBC Micro, and a Rigol DHO914 showing the waveform.
+
+The pipeline, which is what PALindrome actually is: SDR -> SAW filter -> AGC, then splitting into a PAL decoder feeding a colour killer, and a sync separator feeding a V flywheel and an H flywheel, all recombined into the CRT.
+
+##### Additional resources
+
+Cited on the closing slide:
+
+- [github.com/mattgodbolt/PALindrome](https://github.com/mattgodbolt/PALindrome)
+- [bbc.xania.org](https://bbc.xania.org)
 
 #### ⚡ **Jens Weller** - Trees in C++ (joke) -> about his book in fact
 

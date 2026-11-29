@@ -6315,10 +6315,6 @@ Matheus:
 
 <!-- TODO -->
 
-### 🤚 Allow me a digression here
-
-<!-- TODO: optional - the long-form aside this year's talks triggered -->
-
 ---
 
 ## Conclusion
@@ -6362,7 +6358,6 @@ Writing:
 - [ ] 12 of the 14 `#### My takeaway` sections are empty
 - [ ] introduction: this year's framing, and what to keep of the recurring-themes list
 - [ ] opening section: keynote/talk/track counts, onsite and remote attendance, sponsors, code of conduct and trust & safety team
-- [ ] "Allow me a digression here": write it, or drop the section
 - [ ] conclusion
 
 To check:

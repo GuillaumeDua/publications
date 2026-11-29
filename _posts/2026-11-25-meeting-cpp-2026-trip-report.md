@@ -5487,7 +5487,7 @@ Thnaks you all for comiung, attending, speaking, sponsoring, making the communit
 
 ### ⚡ Lightning talks
 
-<!-- Not on the published schedule this year. Keep this section only if lightning talks are held. -->
+The line-up, as Jens put it on screen: Kate Gregory, Jan Wilczek, Henrik Vallgren, Mathieu Ropert, Mateusz Pusz, Matt Godbolt, Jens Weller.
 
 #### ⚡ **Kate Gregory**: How to apologize
 
@@ -5916,7 +5916,15 @@ Cited on the closing slide:
 [🎥 Video](), [📄 slidedeck]()
 
 Talk about his book, exploring C++
+
+The joke of the title lives in the slide art: trees, birds and bunnies grazing across the bottom of every slide.
+
 started as an interview book -> but no
+
+- *"My starting point was a set of questions you could use to prepare an interview with."*
+- *"Writing a interview question book seems easy..."* -> and then it was not
+
+Where it stands: 92 A4 pages, 12 chapters, 4-5 ready to publish, at [book.meetingcpp.com](https://book.meetingcpp.com).
 
 let's go through the chapters:
 
@@ -5941,7 +5949,8 @@ let's go through the chapters:
 ### 🗣️ **Jens Weller**: Closing Panel - Meeting C++ 2026
 
 <!-- Slot: 16:00 - Track A (Saphir). A panel this year, not a closing keynote. -->
-<!-- TODO: panelists -->
+
+Panelists, from the slide: Kate Gregory, Matt Godbolt, Victor Ciura, Mateusz Pusz, Hana Dusikova, Klaus Iglberger.
 
 [🎥 Video](), [📄 slidedeck]()
 
@@ -6349,7 +6358,7 @@ Still to attend:
 
 Writing:
 
-- [ ] rewrite the raw notes into the report proper -> 3 sections still carry a `<!-- TODO: content -->` marker
+- [ ] rewrite the raw notes into the report proper -> 2 sections still carry a `<!-- TODO: content -->` marker
 - [ ] 12 of the 14 `#### My takeaway` sections are empty
 - [ ] introduction: this year's framing, and what to keep of the recurring-themes list
 - [ ] opening section: keynote/talk/track counts, onsite and remote attendance, sponsors, code of conduct and trust & safety team

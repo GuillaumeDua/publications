@@ -32,8 +32,6 @@ tags: [ cpp, trip-report, meeting-cpp, conference ]
 <!-- Recurring themes visible in the 2026 schedule: C++26 static reflection (5+ talks), contracts and the
      hardened standard library, safety profiles, compile-time guarantees, and the effect of AI coding agents
      on practice and on teaching. -->
-<!-- 15th edition ? -->
-
 This year - and like every year: see my [trip-report for last year's conference]({{ '/2026/03/13/meeting-cpp-2025-trip-report/' | relative_url }}) - I attended Meeting C++ 2026.  
 This is the **15th** edition of the conference, held in Berlin (Vienna House by Wyndham Andel's Berlin Hotel) and online.  
 As last year, I joined remotely, from home.
@@ -5228,6 +5226,13 @@ a bit of issues, but everything went great otherwise
 - badges
 - audio issues on the 2nd days because of interefenrce coming from the outside
 
+Housekeeping slides, before the numbers:
+
+- code of conduct -> `conduct@meetingcpp.com`, `coc.meetingcpp.com`
+- slides and talk pages -> `slides.meetingcpp.com`, `conf.meetingcpp.com`
+- the book bundle -> `manning.com/bundles/meeting-cpp`
+- ~100000 C++ developers out there vs ~300 in the room -> "you're the 0.03% (onsite)"
+
 #### What's next? updates
 
 - interested vs. attending vs. onsite ratios
@@ -5239,7 +5244,7 @@ Hybrid ? was an open question last year
 - a bit more expensive now
 - will keep doing hybrid -> help many people attend
 
-It is 14 years now the conference exists !
+It is 15 years now the conference exists !
 
 - it's kinda awesome
 - we grew
@@ -5265,26 +5270,100 @@ Fred Tingaud stopped quick-bench since he does not want to host it anymore
 
 - history of AI-driven hacking and stuffs -> impediment for the book
 
-#### Trends in C++
+From the slides:
 
-TODO: detail trends
+- build material -> blog, sharing with Patreons / YouTube membership, trainings, book
+- the book -> *Meeting C++ through exploration* (prerelease), 92 A4 pages, 12 chapters written, 4-5 ready to be published
+- release process -> looking for reviewers, Quick Bench references to change, recent blog entries
+- slide 27, verbatim: "Meeting C++ moves towards a model with creating its own content."
+
+#### Trends in C++
 
 with/using meeting C++ surveys
 
+- the survey itself -> [meetingcpp.com/mcpp/survey](https://meetingcpp.com/mcpp/survey/), open all year, results viewable once logged in
+- [over 300000 answers collected](https://meetingcpp.com/meetingcpp/news/items/Over-300000-answers-have-been-collected-by-the-Meeting-Cpp-survey-.html) as of April 2026 -> the yearly aggregates behind these charts
+- every chart is a trend line over the 2020-2026 survey editions
+- ⚠️ no values printed on the slides except the sanitizer ones -> everything below is read off the chart, to about ±1 point
+
 - C++ standards peoples are using -> C++20
 - which C++ standard (only one) people use
+
+Which C++ Standards do you currently use ? (multi-answer, slides 30-31). Jens's own bullets:
+
+- C++17 on top
+- C++20 rising
+- C++23 from 2025
+- C++26 this year
+- C++11/14 dropping
+
+Shape of the curves (low-resolution capture, axis unreadable):
+
+- C++17 flat on top until 2024, then drops; C++20 climbs the whole way -> the two converge at the right edge
+- C++11 and C++14 fall from the top-left and cross everything downward
+- C++23 pinned at zero until 2024, vertical jump in 2025, still climbing
+- C++26 leaves zero in 2026
+- C++98/C++03 flat and low throughout, barely moving
+
+Which C++ Standard do you use the most at work ? (single answer, slide 32):
+
+- C++17 top the whole way, peak around 2023, sharp decline after 2024, still first in 2026
+- C++20 second, crosses C++11/C++14 around 2022, peaks 2024, dips 2025, rises again
+- C++23 zero until 2024, steep rise, already above C++11 and C++14 in 2026
+- C++11 and C++14 decline throughout
+- C++98/C++03 flat near zero
+- 👉 the single-answer chart keeps a clear C++17 lead where the multi-answer one has C++17 and C++20 level -> people *touch* C++20, they still *work* in C++17
 
 Plan or actually upgrading to a new standard ?
 
 - 7-8% of the community upgraded to C++11/14 ... in 2026 !
 
+Slide 34, read off the chart:
+
+- plan to upgrade to C++23 -> 0 until 2024, ~27 % in 2025, ~28.5 % in 2026 -> the top line now
+- have upgraded to C++23 -> 0 until 2024, ~20 % in 2025, ~23.5 % in 2026
+- have upgraded to C++20 -> ~7 % in 2020, peak ~35.5 % in 2024, back down to ~16 % in 2026
+- plan to upgrade to C++20 -> ~41 % in 2020, ~36 % through 2023, ~17.5 % in 2026
+- have upgraded to C++17 -> ~30.5 % in 2020, ~8.5 % in 2026, declining every year
+- have upgraded to C++11 ~4 % and to C++14 ~3.5 % in 2026 -> the 7-8% above
+- ⚠️ "no" (not upgrading, no plan) -> ~10 % in 2020, low of ~9.5 % in 2025, back up to ~17.5 % in 2026, above where it started
+
+👉 the lag, three readings of the same chart:
+
+- the newest standard is always the one most people *plan* to move to, never the one most are on
+- "have upgraded" peaks roughly four years after publication -> C++20 peaks in 2024, and C++17's peak is off the left edge of the chart
+- C++11 and C++14 are still *arriving* somewhere in 2026, 15 and 12 years after publication
+
+⚠️ against reading this as a steady march forward:
+
+- "no" goes back up in 2026, ending above its 2020 level
+- Jens titles the job chart "Not all results are trends" -> his own warning on over-reading a single-year move
+- respondents are Meeting C++ survey takers, so conference-adjacent developers -> the real-world lag is very likely larger than these curves
+
 More peoples using sanitizers !
 
 - positive trends, increasing over time
 
+Slide 36, the only numbers printed on a slide:
+
+- none -> 49 % to 35 %
+- address sanitizer -> 39 % to 55 %, crossing "none" around 2022
+- all sanitizers gain
+- ⚠️ about a third of respondents still build with no sanitizer at all
+
 have a similar question for standard C++ attributes
 
 Package managers usage -> it's increasing
+
+Slide 37, read off the chart:
+
+- no package manager -> ~64 % in 2020, ~49 % in 2026, down every single year
+- Conan -> ~17 % flat to 2022, ~24.5 % in 2023, ~20 % in 2026
+- vcpkg -> ~14 % in 2020, ~24.5 % in 2024, ~25 % in 2026 -> passes Conan
+- CPM / CMake PM -> 0 until 2023, ~9 % from 2025
+- NuGet and "other" -> flat, ~6-8 %
+- hunter, Buckaroo, build2, spack -> at or near zero throughout
+- ⚠️ about half the respondents still use no package manager at all
 
 #### job fairs
 
@@ -5292,15 +5371,46 @@ Package managers usage -> it's increasing
 - not occurence this year, but next year yes
 - looking for employers
 
+Slide 38, "Not all results are trends", read off the chart:
+
+- no, not looking -> ~49.5 % in 2020, ~45 % in 2023-2024, collapses to ~25.5 % in 2026
+- employed but looking -> ~38 % in 2020, oscillating, ~40.5 % in 2026
+- currently available (unemployed, student, ...) -> ~12 % in 2020, slow climb to ~19 % by 2024-2025, then ~34 % in 2026
+- 👉 roughly three out of four respondents are either looking or available in 2026
+
+The fair itself:
+
+- online format, one table per employer
+- CV upload -> `cvupload.meetingcpp.com`
+
 #### Current candidates
 
 - What are the most choosen skill ?
 - what are the skills the market look for right now ?
 - which industries ?
 
+Slide 46, "Chosen C++ Skills" (the axis carries no unit on the slide):
+
+- Linux 38, CMake 38, C++17 37, C++14 37, C++11 34, C++20 33, Modern C++ 33, Windows 31, unit testing 29
+- OOP 24, Google Test 23, C++98 22, C++03 21, Unix 21, Qt 21, generic programming 20, boost 19, C++23 18
+- functional programming 16, make 14, OpenGL 11, vcpkg 11, then a long tail down to DLib and POCO at 1
+- ⚠️ candidates list C++14 and C++17 as often as Linux and CMake, and above C++20 -> the same lag, seen from the hiring side
+
+Slide 47, "In which fields do you have experience?", same unlabeled axis:
+
+- desktop 30, embedded 22, industry 17, image/video processing 16, server 15
+- finance 13, other 13, automotive 12, university 12, gaming 11, medical 11, robotics 11, science 10
+- telecommunication 9, defense 9, aerospace 8, mobile 8, AI 7, HPC 7, cloud 6, audio 6
+
 #### 2 schedule
 
 - static vs. live version
+- since 2020 -> a static schedule page and a live timetable, shown side by side on the slide
+
+#### videos
+
+- recordings uploaded to YouTube -> `youtube.com/meetingcpp`, keynotes and talks
+- livestream recordings -> sessions in Hubilo, after the conference, for logged-in attendees only, not for the public
 
 #### next year: 2027 conference
 
@@ -5313,15 +5423,39 @@ cannot work on the program with it's 40 degres outside, living under a roof. sum
 
 => this year's is technically the 15th conference
 
+Announced on the slides:
+
+- 18th-20th November 2027, Andels Hotel Berlin -> 13 years in Berlin
+- onsite and online, Hubilo possibly replaced by Virtual Pro
+- 3 keynotes
+- voting on all talks, schedule 1.0 in early summer, tickets in March
+- the slide's own wording is "15 years of Meeting C++"
+
 #### user groups
 
 - how meeting C++ was able to start
 - really important
 - Jens gave a talk at cppcon years ago about that
 
+*Starting and Running C++ User Groups*, Jens Weller, CppCon 2019.
+
 About founding C++ user groups
 
+- people -> Meeting C++ can connect you
+- location -> a company, a hackerspace, a university
+
 browsing all different topics that user-group can do and offer
+
+- talks, lightning talks (the easiest way to get people started), coding dojo, Skype interviews, C++ quiz, book club, "beginning with C++", your own ideas
+- diverse topics attract different audiences
+
+Getting started:
+
+- find a first date and meet
+- Meeting C++ shares the news, connects you to local C++ fans, and posts user-group meetings monthly
+- the event must be online at the beginning of the month
+
+<!-- A slide here shows Lydia Pintscher's Meeting C++ 2023 keynote; the two slides before it were not captured, so its link to the user-group thread is missing. -->
 
 #### thanks to sponsors
 
@@ -5333,6 +5467,8 @@ which sponsor for what (tshirt ,video, etc.)
 - kdab
 - andreas fertig
 - jfrog / conan
+
+Exhibitors, on their own slide: thinkcell, HRT, JFrog / Conan.
 
 Thanks for supporting meeting c++
 
@@ -5895,8 +6031,6 @@ Matheus:
 - c++ is not as unsafe as most peoples might think
   - and you still can use MISRA etc. -> recent release is not ideal, but it's a huge improvement for automotive for example
 
-
-
 #### My takeaway
 
 <!-- TODO -->
@@ -5940,7 +6074,7 @@ All slides are or will be available at https://meetingcpp.com/mcpp/slides/
 
 Still to attend:
 
-- [ ] 11/28: Jens Weller (14:00), the lightning talks (if any ?) and the closing panel
+- [ ] 11/28: the lightning talks (if any ?) and the closing panel
 
 Writing:
 
@@ -5953,7 +6087,8 @@ Writing:
 
 To check:
 
-- [ ] the **15th edition** claim, against Jens Weller's update talk (11/28, 14:00)
+- [ ] Jens Weller, "Trends in C++": every percentage is read off a chart screenshot, only the sanitizer figures are printed on a slide -> log in at <https://meetingcpp.com/mcpp/survey/> and replace them with the real numbers
+- [ ] Jens Weller, "Trends in C++": slides 30 and 32 were captured at half the resolution of the others, so those two are shapes only -> pull the values from the slidedeck once it is online
 - [ ] Guy Davidson, "Other talks": the I/l characters in the video ids read off the slide
 - [ ] Guy Davidson: `TODO: add who is Guy`
 - [ ] Matt Godbolt, "Stats": the per-language numbers read off the dashboard screenshot

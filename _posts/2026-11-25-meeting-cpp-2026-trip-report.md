@@ -5621,13 +5621,61 @@ The named slides:
 
 #### ⚡ **Henrik Vallgren**: C++ - The Expert System Language
 
+Personnal notes:
+
+- the speaker was so stressed ! better luck next time ❤️
+- like always, make me want to create yet-another-implementation of the game of life !!!
+
 [🎥 Video](), [📄 slidedeck]()
 
 About the game of life
 
+Subtitle on the title slide: *encoding the Game of Life rules as template specialisations*.
+
 rules as template function  specialisation
 
+The primary template is the default, each specialisation is one rule:
+
+```cpp
+// the default handles underpopulation and overpopulation
+template <bool was_it_alive, std::uint8_t live_neighbours>
+constexpr bool is_it_alive() { return false;}
+
+// survival: a live cell with two or three live neighbours stays alive
+template <> constexpr bool is_it_alive<true, 2>() { return true;}
+template <> constexpr bool is_it_alive<true, 3>() { return true;}
+
+// reproduction: a dead cell with three live neighbours becomes alive
+template <> constexpr bool is_it_alive<false, 3>() { return true;}
+```
+
 runtime -> dispatch -> compile-time
+
+That is the slide's own three boxes: runtime `live_neighbours` -> dispatch `switch / case N` -> compile time `is_it_alive<..., N>`.
+A `switch` over `case 0:` to `case 8:` turns the runtime neighbour count into a template argument, each case calling `check4life_t<N>(was_it_alive)`, which in turn picks `is_it_alive<true, N>()` or `is_it_alive<false, N>()`.
+
+Then two steps to get rid of the `switch`.
+
+Replace it with a function table, one `check4life_t<N>` per count, spawned from an integer sequence:
+
+```cpp
+static constexpr auto table =
+    []<std::uint8_t... N>(std::integer_sequence<std::uint8_t, N...>) {
+        return std::array<bool (*)(bool), sizeof...(N)>{ check4life_t<N>... };
+    }(std::make_integer_sequence<std::uint8_t, 9>());
+
+if (live_neighbours >= table.size())
+    return false;
+return table[live_neighbours](was_it_alive);
+```
+
+- the bounds check is what replaces the `switch`'s default case
+
+Or skip the functions entirely and build a lookup table: `generateLifeValues` walks two integer sequences and evaluates every rule at compile time into a 2 x 9 `constexpr` array, indexed `values[was_alive][live_neighbours]`.
+
+- no switch, no branches at runtime
+- all 18 answers computed by the compiler
+- the grid on the slide: true for dead with 3 neighbours, and for alive with 2 or 3
 
 #### ⚡ **Mathieu Ropert**: Esoteric programming
 

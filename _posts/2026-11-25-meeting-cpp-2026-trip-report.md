@@ -4713,6 +4713,8 @@ However, I'm really excited about playing/testing with modules right now ! Espec
 
 [🎥 Video](), [📄 slidedeck](https://github.com/arBmind/2026-qt-moc-reflection-en)
 
+presented as a journey report, opening on one question: *can C++26 reflection simplify Qt meta types?*
+
 #### Qt MOC
 
 Qt moc -> meta object compiler
@@ -4720,6 +4722,8 @@ object, slot, signal, properies
 
 the example on the slide: `class Thermostat : public QObject` with `Q_OBJECT`, `Q_PROPERTY(double target READ target WRITE setTarget NOTIFY targetChanged)`, a `setTarget(double)` slot and a `targetChanged(double)` signal.
 moc is a code generator, `X.h` -> `moc` -> `moc_X.cpp`: it parses the C++ class, handles the preprocessor macros, and struggles with C++ templates.
+more precisely a source-to-source compiler: the generated C++ is then compiled and linked with the application.
+👉 it works very well, and it leaves a permanent coordination problem between a class and its generated twin.
 
 Question: what does the moc compiler exactly generates ?
 
@@ -4730,9 +4734,13 @@ Some projects changed that: Verdigris, since C++14
 
 for `Thermostat`: the `staticMetaObject` data tables, `qt_static_metacall` (signal and property handling), `qt_metacall`, `metaObject()`, `qt_metacast`, and the signal body itself -> `QMetaObject::activate(this, &staticMetaObject, /*SignalIndex*/ 0, &value)`
 
+the roles behind those names: `qt_metacall` is the dynamic dispatcher that handles inheritance, `qt_metacast` is the string-based cast, and `metaObject()` wraps the tables in Qt's runtime reflection interface.
+
 #### Verdigris example
 
 using macros to provide implementations: object, slot, signal, properties
+
+the thesis of that first half, as the slide puts it: keep Qt, keep its runtime, keep the ABI, and replace only the source generator.
 
 `W_OBJECT_IMPL(T)` to state the object is generated
 
@@ -4787,7 +4795,9 @@ trick: non-standard `__COUNTER__` macro -> increase value at each use
 - `W_STATE_COUNT(STATE)` -> `stateCount<__COUNTER__, STATE##Tag, W_ThisType**>()`, a `consteval` function probing `w_state(index<N>, State{}, TPP{})` with `if constexpr (requires { ... })` and returning the first unused index
 - `W_STATE_STORE` then declares a hidden friend: `friend constexpr auto w_state(Index<COUNT>, STATE##Tag, W_ThisType**) { return (__VA_ARGS__); }`
 
-[...]
+the slide version of `stateCount` is a linear probe, the real one is an exponential search followed by a binary search -> that is what makes it hold up for hundreds of properties.
+
+👉 `__COUNTER__` is there to keep each registration's probe a distinct instantiation, so the compiler cannot reuse the previous answer.
 
 so finally, we have implemented `w_state` thanks to `W_PROPERTY`, in a way/system that it works for hundreds properties
 
@@ -4850,6 +4860,13 @@ Limitations
 - cannot directly declare or implement functions
 - cannot compose expressions or statements
 
+👉 C++26 gives static reflection **of entities and types**, not general access to the compiler's syntax tree -> which is where every limitation above comes from.
+
+the two papers cited on that slide:
+
+- [P2996R13](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2025/p2996r13.html) *Reflection for C++26* - Revzin, Childers, Dimov, Sutton, Vali, Vandevoorde, Katz, 20 June 2025
+- [P3394R4](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2025/p3394r4.html) *Annotations for Reflection* - Vandevoorde, Childers, Katz, Revzin, 20 June 2025
+
 #### The transformation
 
 A few improvements to make things simpler, compared to macros
@@ -4886,6 +4903,8 @@ much simpler now
 
 from `W_OBJECT_COMMON(TYPE)` and its `W_ThisType`, `W_UnscopedName`, `FriendHelper`, `w_flagAlias`, `W_MetaObjectCreatorHelper` and a `W_BaseType` dug out of `getParentObjectHelper(&W_ThisType::qt_metacast)`, down to three lines: `Q_OBJECT`, `QT_ANNOTATE_CLASS(qt_fake, "")`, `W_META_CLASS_COMMON`
 
+`Q_OBJECT` stays because Qt still needs its declarations, and `QT_ANNOTATE_CLASS(qt_fake, "")` stays because that marker is what suppresses moc processing.
+
 #### W_SIGNAL_IMPL
 
 still wrapped in a macro, but now without macro magic -> use C++26 reflection instead
@@ -4893,6 +4912,9 @@ still wrapped in a macro, but now without macro magic -> use C++26 reflection in
 - `std::meta::current_function()` gives the signal itself, `std::define_static_array(std::meta::parameters_of(...))` its parameters
 - `template for (constexpr auto param : w_parameters)` fills a `std::array<void const*, w_parameters.size() + 1>` (slot 0 left for the return value) with `std::addressof(static_cast<typename [: std::meta::type_of(param) :]&>([: std::meta::variable_of(param) :]))`
 - then `return w_signalActivate<w_signal_info>(this, w_args_array);`
+- the macro survives because reflection cannot synthesize a function body
+- ⚠️ it calls the helper without returning its result -> a non-void signal is handled inside `w_signalActivate`, but its return value does not come back out of `W_SIGNAL_IMPL` yet
+- a gcc 16 constraint noted in the experiment: the `variable_of` splice has to stay inside the function that declares those parameters
 
 #### Signal activation
 
@@ -4908,13 +4930,17 @@ Much simpler and standard now thanks to reflection
 
 a `consteval` walk over `std::meta::members_of(clazz, std::meta::access_context::unchecked())`: skip what is not a function, stop at the signal, and count on the way the members carrying a `SignalAnnotation` in their `annotations_of`.
 
+- the comparison is between reflections, so no string matching and no overload disambiguation is left -> this is the "signature disambiguations" line of the conclusion
+- `access_context::unchecked()` is deliberate: a metadata generator enumerates members whatever their access level
+- the prototype assumes one signal annotation per signal
+
 #### W_OBJECT_IMPL
 
 still a macro, but a forwarding one: `staticMetaObject = reflect_impl::createMetaObject<TYPE>()`, and `qt_static_metacall`, `metaObject()`, `qt_metacast` and `qt_metacall` each delegate to a `reflect_impl::` function template.
 
 #### createMetaObject
 
-fills the `QMetaObject` aggregate: `.superdata = parentMetaObject(^^T)`, the string data, the data tables, `.static_metacall = qtStaticMetacall<T>`, the related meta objects and the meta types.
+fills the `QMetaObject` aggregate: `.superdata = parentMetaObject(^^T)`, the string data, the data tables, `.static_metacall = qtStaticMetacall<T>`, and the generated metatype interfaces. `relatedMetaObjects` and `extradata` stay null in the prototype.
 a `createNamespaceMetaObject()` variant does the same for a namespace, with `static_assert(std::meta::is_namespace(Owner))`.
 
 #### metaData and buildMetaData
@@ -4934,8 +4960,12 @@ Removed:
 stamped across the slide: **experimental**.
 closing line: "Declare it once. Reflect the rest." - Andreas Reischuck, HicknHack Software GmbH.
 
+two slides past the conclusion, an invitation to speak at a user group: **"You do not need the final answer."** -> bring the real problem, show the experiment, invite the next question.
+
 
 For comnpiler support: now only gcc-16.2 supports/implements C++26 static reflection. But clang and msvc are coming.
+
+the flags it takes: `-std=c++26 -freflection`.
 
 #### Questions
 

@@ -40,6 +40,7 @@ tags: [ cpp, trip-report, meeting-cpp, conference ]
 
 TODO:
 
+- https://events.virtualpro.com/meeting-cpp-2026/home
 - I feel like the dust start settle down, after all the "C++ is unsafe" and "AI will replace developers" paanick/bullshit.
 - Glad to see a "normal" meeting-cpp conference, not drove too much about fears and dramas to address.
 
@@ -4471,7 +4472,7 @@ From a talk from Odin holmes. The rule of Chiel -> name of his intern
 
 slide footnote: Chiel Douwes, former intern at AUTO INTERN GmbH, Germany
 
-<!-- TODO: add the slide as-is here -->
+<!-- TODO: add the slide as-is here -> deck slide 16 (PDF page 29), the rule of Chiel table -->
 
 SFINAE is super slow -> because that's a failure first, then a fallback
 
@@ -4513,12 +4514,20 @@ so the compiler can replace these header-file textual inclusion and compilation 
 ⚠️ the red part of the slide: all three TUs take a compile-compile dependency to the precompiled header  
 (the precompile-TU itself "introduces a compilation dependency", shown as the arrow back from the artifact)
 
-#### header vs. PCF vs. header unit vs. named module
+the next two slides draw the same thing for the other two forms, in the same `(E, M, F)` notation:
 
-<!-- TODO: add slide with table as-is here -->
+- header unit (slide 34): ingress state `({}, M, F)`, egress `(E', M, {})` -> the BMI carries entities **and** macros out, but no flags
+- named module (slide 35): ingress `({}, M, F)`, egress `(E'', {}, {})` -> entities only, no macros, no flags
+
+👉 that empty macro set on egress is what separates a named module from a header unit. Both "introduce a compilation dependency".
+
+#### header vs. PCH vs. header unit vs. named module
+
+<!-- TODO: add slide with table as-is here -> deck slide 36 (PDF page 51) -->
 
 in one line: plain headers create no compilation dependency and isolate nothing, the three precompiled forms all create one.
 only named modules isolate the compile environment on *egress* and keep internal entities and names invisible, and the PCH is the only one of the four that is neither standard nor composable.
+language entities, per that table: a header **adds** them to the TU, a PCH **sets** them, a header unit and a named module **merge** them.
 
 #### API imports
 
@@ -4554,7 +4563,7 @@ Asking the audience which compiler try first -> Clang !
 
 read off the terminal: `real 0m1,014s` with the header files, `real 0m0,580s` with the pre-built module.
 the `#warning` planted in `trace.h` fires in the header build and not in the module build -> the header is not opened at all.  
-(the two runs also print a different result, "found no greeting" then "found a greeting" -> check against the video)
+the two runs print a different result only because of the command line: `main.cpp` searches `argv` for the literal `¡Hola!` and prints `found a greeting` or `found no greeting` accordingly, so the build method has nothing to do with it.
 
 #### 3rd party libraries
 
@@ -4582,13 +4591,22 @@ test machine: AMD Ryzen 5900X @ 4 GHz (Zen3, 12 cores / 24 threads), 64 GB RAM, 
 
 Time to (pre-)compile the entire APIs of all 3rd-party libraries
 
-<!-- TODO: add slide with result as-is here -->
+<!-- TODO: add slide with result as-is here -> deck slides 55, 56 and 57 (PDF pages 71, 72, 73) -->
 
 all the precompiled apis are way faster than headers
 
-the three charts, with deduplicated modules as the 100% baseline: *producing* the precompiled APIs costs roughly the same everywhere (headers 74%, PCH 76%, modules 120% wall clock).
-*providing* them to a TU is where it pays: 100% for headers against ~3% wall clock for any of the three precompiled forms.
-and the artifacts: headers and PCH need about 20x the compiler memory of modules, the PCH about 9x the disk.
+the three charts, with precompiled deduplicated modules as the 100% baseline:
+
+|                                     | headers | precompiled headers | precompiled modules | deduplicated modules |
+| ----------------------------------- | ------- | ------------------- | ------------------- | -------------------- |
+| producing the APIs, wall clock      | 74%     | 76%                 | 120%                | 100%                 |
+| providing them to a TU, CPU         | 100%    | 0.8%                | 1.6%                | 1.4%                 |
+| providing them to a TU, wall clock  | 100%    | 2.9%                | 3.5%                | 3.3%                 |
+| compiler memory                     | 19.5x   | 20.5x               | 1x                  | 1x                   |
+| disk space, BMI or PCH              | none    | 9.2x                | 1x                  | 1x                   |
+
+- the producing chart prints a second value per group, 73% / 75% / 120% / 100%, against a legend of frontend, backend, write and wall clock time
+- 👉 producing a precompiled API costs about what the headers cost. Handing it to a translation unit is where the two orders of magnitude are
 
 #### Build times of an in-house program (CTP-test)
 
@@ -4600,11 +4618,32 @@ Huge benefinit/gains
 
 against the existing header build: 33% CPU / 46% wall clock with precompiled modules, 29% / 33% once code generation is out of the picture.
 in the breakdown, acquiring the API goes from 53.7% of the build down to 5.2%, and the rest of the frontend from 42.1% to 21.2%.
+two more numbers off the same charts: dropping code generation alone takes the header build only to 96% CPU / 89% wall clock, and in the phase breakdown the whole modules build lands at 30% of the header build (backend 2.9%, link 3.5%).
 
 #### Build times improvements across the entire codebase
 
 49 translation units: what the compiler has to see drops to about a third (classes, class/function/alias/variable templates and their specializations), and to a sixth for functions.
-spread over the whole codebase, relative to the existing build rules: median 42.2% wall clock (36.7% to 48.1%), 11.7% for acquiring the API, 63.4% in the backend.
+
+spread over the whole codebase, relative to the existing build rules (headers plus precompiled headers):
+
+| phase                 | min   | median | max   |
+| --------------------- | ----- | ------ | ----- |
+| frontend, acquire API | 9.6%  | 11.7%  | 29.3% |
+| frontend, compile app | 29.8% | 40.8%  | 55.2% |
+| backend               | 59.2% | 63.4%  | 84.1% |
+| wall clock            | 36.7% | 42.2%  | 48.1% |
+
+the compiler build report for the same codebase, headers against headers plus precompiled modules:
+
+|                                      | headers        | headers + precompiled modules |
+| ------------------------------------ | -------------- | ----------------------------- |
+| header includes / module imports     | 29'353         | 415 headers + 209 imports     |
+| classes                              | 302'338        | 93'156                        |
+| functions                            | 497'206        | 78'570                        |
+| class templates / specializations    | 57'363 / 464'908 | 17'875 / 153'493            |
+| function templates / specializations | 32'148 / 124'881 | 12'490 / 40'886             |
+| alias templates / specializations    | 15'028 / 184'337 | 5'376 / 60'260              |
+| variable templates / specializations | 9'151 / 151'905  | 4'549 / 51'458              |
 
 #### Summary
 
@@ -4623,6 +4662,10 @@ Investigation took about 6 weeks -> gains was about a factor of 2
 
 excessive coupling hurts a lot
 using modules in a very particular way -> make us able to put a facade in front of some pieces of code -> so they behave like virtual libraries, even if they're not libraries -> all of that gave us additional improvement by a factor of 10, only by the use of modules !!!
+
+the Reprise slide puts it as cutting the Gordian knot of excessive coupling: identify the emergent, internal, library-like parts inside the main program, then place a module interface facade in front of each one.
+
+the closing slide, after Cato the Elder: *"Ceterum censeo ABI esse frangendam"* -> and furthermore, I consider that the ABI must be broken.
 
 #### Questions
 
@@ -6546,9 +6589,9 @@ To check:
 - [ ] Jens Weller, "Trends in C++": slides 30 and 32 were captured at half the resolution of the others, so those two are shapes only -> pull the values from the slidedeck once it is online
 - [ ] Guy Davidson, "Other talks": the I/l characters in the video ids read off the slide
 - [ ] Guy Davidson: `TODO: add who is Guy`
-- [ ] Matt Godbolt, "Stats": the per-language numbers read off the dashboard screenshot
-- [ ] Daniela Engert, "Results" and the two build-time sections: the percentages read off the chart screenshots
-- [ ] Daniela Engert, "Demo": the header build prints "found no greeting" and the module build "found a greeting"
+- [x] Daniela Engert, "Results" and the two build-time sections: percentages now taken from the deck's own data labels
+- [x] Daniela Engert, "Demo": the two outputs differ because of the command line, not the build (slide 48 searches `argv` for `¡Hola!`)
+- [ ] Daniela Engert: the three slides still to insert as images -> rule of Chiel (slide 16, PDF page 29), the four-way comparison table (36, page 51), the result charts (55-57, pages 71-73)
 - [ ] Daniela Engert: the three slides still to insert as images (rule of Chiel, the four-way comparison table, the result charts)
 - [ ] Andreas Reischuck: the talkview link for the summary comment, and whether the Verdigris fork is public somewhere
 - [ ] Guy Davidson, "Profiles are coming": decide whether to keep the slide's dates or the wg21 index ones (they disagree for P3589R3 and P4401R0)

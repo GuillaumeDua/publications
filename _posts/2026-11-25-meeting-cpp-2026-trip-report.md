@@ -3685,6 +3685,10 @@ static_assert(is_sendable_v<antoine_morrier>);
 
 #### Professional context
 
+- a codebase of several million lines, carrying 20-year-old code
+- not a lot of multithreading in it
+- each time they want to use multithreading, making sure it has no negative impact is painful
+
 #### Why this talk
 
 - data races and race conditions can be catastrophic -> Therac-25 incident
@@ -4061,31 +4065,21 @@ dynamically known
 - it is non-polymorphic
 - it is polymorphic and final -> otherwise a derived class could add unsafe members
 
-#### implementating is_dunamically_type_known
+#### implementating is_dynamic_type_known
+
+```cpp
+consteval bool is_dynamic_type_known(std::meta::info type)
+{
+    type = remove_cv(remove_all_extents(type));
+    return !is_polymorphic_type(type) || is_final_type(type);
+}
+```
+
+- `remove_all_extents` first: an array is exactly as known as its element type
 
 #### is a type a "default type" ?
 
-the flowchart on that slide:
-
-```text
-is_pointer ---yes--> is_function ---yes--> True
-    |                     |
-    no                    no ------------> False
-    v
-is_scalar  ---yes--> True
-    |
-    no
-    v
-class or union ---no--> False
-    |
-   yes
-    v
-is_closure_with_capture ---yes--> False
-    |
-    no
-    v
-copy, move, destructor defaulted ---yes--> True
-```
+<!-- TODO: insert the slide image here -> deck slide 28, the "default type" flowchart -->
 
 #### implementing diagnose_is_sendable
 
@@ -4132,7 +4126,9 @@ consteval bool all_bases_and_members(info type,
 
 see diagram -> forget to take the slide ... fuck -> TODO: ask Antoine for the slide-deck
 
--> slide 31 in the deck numbering, between "The real walker" (30) and "Synchronizable, mutable" (32). The "About Me" slide points at `github.com/qnope/ThreadSafe` for the code.
+<!-- TODO: insert the slide image here -> deck slide 31, the "Synchronizable" flowchart -->
+
+- the sidebar lists the three things to be careful about: pointers and references, mutable members, constness
 
 #### synchronizable, mutable
 
@@ -4185,6 +4181,13 @@ consteval bool diagnose_is_lifetime_aware(std::meta::info type)
 ```
 
 #### walker on some known types
+
+why the walker alone does not get us there:
+
+- `vector`, `optional` and most other standard types have user-provided copy operations
+- the developers may use another concurrency framework, TBB for instance
+- the developers may write safe threaded code themselves
+- 👉 "that's why we need an ..." -> the unsafe layer, next slide
 
 #### why do we need an unsafe layer ?
 
@@ -4290,7 +4293,7 @@ outer::middle_::inner_::borrowed(int*) shares its pointee with the
 other thread, and int is not Synchronizable
 ```
 
-#### trait_answer: a book that knows why
+#### trait_answer: a bool that knows why
 
 ```cpp
 struct trait_answer {
@@ -4317,7 +4320,7 @@ struct trait_answer {
 - handle qt object that "moveToThread" automatically
 - handle databse and transaction automatically inside a thread
 - perform checking of sendability on the potential return type of a task
-- adding scoped multithreading. here no need [...]
+- adding scoped multithreading. here no need of lifetime-awareness, just sendability or synchronizability
 
 #### Limits
 

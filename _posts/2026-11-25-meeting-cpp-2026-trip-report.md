@@ -5916,7 +5916,18 @@ template <> constexpr bool is_it_alive<false, 3>() { return true;}
 runtime -> dispatch -> compile-time
 
 That is the slide's own three boxes: runtime `live_neighbours` -> dispatch `switch / case N` -> compile time `is_it_alive<..., N>`.
-A `switch` over `case 0:` to `case 8:` turns the runtime neighbour count into a template argument, each case calling `check4life_t<N>(was_it_alive)`, which in turn picks `is_it_alive<true, N>()` or `is_it_alive<false, N>()`.
+A `switch` over `case 0:` to `case 8:` is what turns the runtime neighbour count into a template argument, with `default: return false;` for anything above 8. The dispatched template is where the `bool` becomes a template argument too:
+
+```cpp
+template <std::uint8_t live_neighbours>
+bool check4life_t(bool was_it_alive)
+{
+    if (was_it_alive)
+        return is_it_alive<true, live_neighbours>();
+
+    return is_it_alive<false, live_neighbours>();
+}
+```
 
 Then two steps to get rid of the `switch`.
 
@@ -5936,6 +5947,32 @@ return table[live_neighbours](was_it_alive);
 - the bounds check is what replaces the `switch`'s default case
 
 Or skip the functions entirely and build a lookup table: `generateLifeValues` walks two integer sequences and evaluates every rule at compile time into a 2 x 9 `constexpr` array, indexed `values[was_alive][live_neighbours]`.
+
+```cpp
+template <std::uint8_t... LifeStatus, std::uint8_t... NeightborCount>
+constexpr auto generateLifeValues(
+    std::integer_sequence<std::uint8_t, LifeStatus...>,
+    std::integer_sequence<std::uint8_t, NeightborCount...>)
+{
+    return std::array<std::array<bool, sizeof...(NeightborCount)>,
+                      sizeof...(LifeStatus)> {{
+        ([]<std::size_t LS>(std::index_sequence<NeightborCount...>) {
+            return std::array<bool, sizeof...(NeightborCount)>{{
+                is_it_alive<static_cast<bool>(LS),
+                            static_cast<std::uint8_t>(NeightborCount)>()...
+            }};
+        }.template operator()<LifeStatus>(
+            std::index_sequence<NeightborCount...>{}))...
+    }};
+}
+
+static constexpr auto values = generateLifeValues(
+    std::make_integer_sequence<std::uint8_t, 2>(),
+    std::make_integer_sequence<std::uint8_t, 9>());
+```
+
+- `NeightborCount` is the deck's own spelling
+- the inner templated lambda has to be called through `.template operator()<LifeStatus>(...)`: the outer pack expansion supplies the row, the inner `index_sequence` the columns
 
 - no switch, no branches at runtime
 - all 18 answers computed by the compiler
@@ -6619,10 +6656,10 @@ To check:
 - [ ] Jens Weller, "Trends in C++": slides 30 and 32 were captured at half the resolution of the others, so those two are shapes only -> pull the values from the slidedeck once it is online
 - [ ] Guy Davidson, "Other talks": the I/l characters in the video ids read off the slide
 - [ ] Guy Davidson: `TODO: add who is Guy`
+- [ ] Matt Godbolt, "Stats": the per-language numbers read off the dashboard screenshot
 - [x] Daniela Engert, "Results" and the two build-time sections: percentages now taken from the deck's own data labels
 - [x] Daniela Engert, "Demo": the two outputs differ because of the command line, not the build (slide 48 searches `argv` for `¡Hola!`)
 - [ ] Daniela Engert: the three slides still to insert as images -> rule of Chiel (slide 16, PDF page 29), the four-way comparison table (36, page 51), the result charts (55-57, pages 71-73)
-- [ ] Daniela Engert: the three slides still to insert as images (rule of Chiel, the four-way comparison table, the result charts)
 - [ ] Andreas Reischuck: the talkview link for the summary comment, and whether the Verdigris fork is public somewhere
 - [ ] Guy Davidson, "Profiles are coming": decide whether to keep the slide's dates or the wg21 index ones (they disagree for P3589R3 and P4401R0)
 - [ ] Guy Davidson, "Profiles are coming": the "function summaries" slide still to insert as an image
